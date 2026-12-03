@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a55">
+<title>Rumo à PMERJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: app de treino sério e encorajador, como uma plataforma de cursinho, só que gratuita.
+   IDEA: a caderneta do recruta: missão do dia, aulas, tiros de questões, revisão e TAF.
+   PICTURE: o próprio app em uso; a missão de hoje e as aulas por matéria, cada uma com sua cor.
+   COLOUR and TYPE: azul-marinho institucional em faixas, fundo claro, vermelho de alerta; Plus Jakarta Sans.
+   LAYOUT: barra lateral no PC, barra inferior no celular; conteúdo até 1080px. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#080e1c);--card:light-dark(#ffffff,#111a2e);--card2:light-dark(#f7f9fc,#16213a);--ink:light-dark(#0d1830,#e9eef8);--mut:light-dark(#5b6780,#98a6c2);--line:light-dark(#e3e8f1,#223152);--brand:#0b2a55;--brand2:light-dark(#1f4fa3,#6aa0f0);--red:#e11d48;--ok:light-dark(#0f8a4f,#43d08c);--warn:light-dark(#b45309,#f6b34c);--sh:light-dark(0 1px 2px rgba(13,24,48,.06),0 1px 2px rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.12;margin:0 0 .45em;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4vw,40px);font-weight:800}h2{font-size:clamp(22px,3vw,28px);font-weight:800}h3{font-size:18px;font-weight:700}
+a{color:var(--brand2)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.side{background:var(--brand);color:#fff;position:sticky;top:0;height:100vh;padding:22px 16px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin:0 6px 18px}
+.logo svg{width:36px;height:36px;flex:none}
+.logo small{display:block;font-weight:500;font-size:12px;color:#a9bddf}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#cfdbf0;text-decoration:none;font-weight:600;min-height:44px}
+.nav a svg{width:20px;height:20px;flex:none}
+.nav a[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}
+.nav a:hover{background:rgba(255,255,255,.08)}
+.side .foot{margin-top:auto;font-size:12px;color:#a9bddf;padding:10px 6px}
+.main{padding:28px clamp(16px,3vw,40px) 110px;max-width:1120px;width:100%}
+.topbar{display:none}
+.bnav{display:none}
+@media(max-width:899px){
+ .shell{grid-template-columns:1fr}.side{display:none}
+ .topbar{display:flex;position:sticky;top:0;z-index:6;background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;align-items:center;gap:10px;font-weight:800}
+ .topbar svg{width:28px;height:28px}
+ .main{padding:18px 14px 110px}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none;padding:6px 0;min-height:48px}
+ .bnav a svg{width:22px;height:22px}
+ .bnav a[aria-current=page]{color:var(--brand2)}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh);margin-bottom:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:899px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
+@media(max-width:600px){.g2{grid-template-columns:1fr}}
+.mut{color:var(--mut)}.small{font-size:14px}.tiny{font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--brand2)}
+.btn.pri{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent}
+.btn svg{width:18px;height:18px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--card2);border:1px solid var(--line)}
+.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mut)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--c,var(--brand2))}
+.hero{background:linear-gradient(135deg,var(--brand) 0%,#163f7e 100%);color:#fff;border:0;position:relative;overflow:hidden}
+.hero .mut{color:#b8c9e6}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .btn{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff}
+.hero .btn.pri{background:#fff;color:var(--brand);border-color:#fff}
+.mtile{display:block;text-decoration:none;color:inherit;border-top:5px solid var(--c)}
+.mtile:hover{transform:translateY(-2px);transition:transform .15s}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.list a.item{display:flex;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-height:56px}
+.list a.item:last-child{border-bottom:0}
+.list a.item:hover{background:var(--card2)}
+.num{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--card2);border:1px solid var(--line);font-size:14px}
+.num.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:700}
+.scroll{overflow-x:auto}
+input[type=text],input[type=number],input[type=date],select,textarea{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:8px 12px;width:100%}
+textarea{min-height:120px;line-height:1.6}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;min-height:42px;padding:8px 16px;background:transparent;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand2);color:#fff}
+.back svg,.item>svg,.card.row>svg{width:20px;height:20px;flex:none}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;font-weight:600;margin-bottom:10px;min-height:44px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+</style>
+<style>
+.ahero{border-radius:20px;padding:24px;color:#fff;background:linear-gradient(135deg,var(--c) 0%,color-mix(in srgb,var(--c) 60%,#000) 100%);margin-bottom:16px}
+.ahero .tiny{color:rgba(255,255,255,.85)}
+.player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.player .btn{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}
+.player .btn.pri{background:#fff;color:#111;border-color:#fff}
+.player select{width:auto;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}
+.player select option{color:#111}
+.prog{height:6px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;flex-basis:100%}
+.prog i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.lesson p{margin:0 0 14px;font-size:17px;padding:4px 8px;border-radius:8px;transition:background .2s}
+.lesson p.speaking{background:color-mix(in srgb,var(--c) 16%,transparent)}
+.keys li{margin-bottom:6px}
+.trap{border-left:5px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.update{border-left:5px solid var(--red)}
+.qcard{border:2px solid var(--line)}
+.qtext{font-size:17px;font-weight:600;margin-bottom:12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);cursor:pointer;min-height:48px;align-items:flex-start}
+.opt b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:13px}
+.opt.sel{border-color:var(--brand2);box-shadow:inset 0 0 0 1px var(--brand2)}
+.opt.cert{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--card2))}
+.opt.err{border-color:var(--red);background:color-mix(in srgb,var(--red) 11%,var(--card2))}
+.fb{border-left:4px solid var(--brand2);background:var(--card2);padding:10px 14px;border-radius:0 12px 12px 0;margin:10px 0}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--red);font-weight:700}
+.flash{perspective:1200px;min-height:240px;cursor:pointer}
+.flash .in{position:relative;min-height:240px;transition:transform .45s;transform-style:preserve-3d}
+.flash.on .in{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:20px;font-weight:700;border:1px solid var(--line);background:var(--card)}
+.flash .back2{transform:rotateY(180deg);background:var(--card2);font-weight:600;font-size:18px}
+.flash .face small{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:10px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--c,var(--brand2)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring span{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:14px}
+.check{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.check input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--brand2)}
+.check label{flex:1;cursor:pointer}
+.check.done label{color:var(--mut);text-decoration:line-through}
+details.wk{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
+details.wk>summary{padding:14px 16px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:10px;min-height:48px}
+details.wk.cur{border-color:var(--red)}
+details.wk .check{padding:10px 16px}
+</style>
+
+<div class="shell">
+<aside class="side">
+<div class="logo"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="110" fill="#1f4fa3"/><path d="M256 92 392 140v100c0 88-56 156-136 182-80-26-136-94-136-182V140z" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"/><path d="m190 262 46 46 88-98" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Rumo à PMERJ<small>Curso livre · Soldado</small></div></div>
+<nav class="nav" id="sideNav" aria-label="Seções"></nav>
+<div class="foot">App de estudo independente e gratuito. Não é material oficial da PMERJ nem da banca.</div>
+</aside>
+<div>
+<div class="topbar"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="110" fill="#1f4fa3"/><path d="m190 262 46 46 88-98" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></svg>Rumo à PMERJ</div>
+<main class="main" id="view" tabindex="-1"><p class="mut">Carregando o curso…</p></main>
+</div>
+</div>
+<nav class="bnav" id="botNav" aria-label="Seções"></nav>
+
+<script>
+(window.CURSO = window.CURSO || []).push({
+id:'pt', nome:'Língua Portuguesa', curto:'Português', cor:'#2563eb',
+aulas:[
+{t:'Interpretação de texto',
+r:['Interpretar é entender o que o texto diz, e não o que você acha sobre o assunto. A FGV cobra muito isso: a alternativa certa precisa estar apoiada no texto. Se a afirmação exige informação de fora, ela está errada, mesmo que seja verdade no mundo real.',
+'Separe compreensão de interpretação. Compreender é localizar o que está escrito (quem fez, quando, onde). Interpretar é deduzir o que o texto permite concluir, como a intenção do autor, a ideia central ou uma consequência lógica.',
+'Método para a prova: leia primeiro o enunciado da questão, depois o texto, sublinhando conectivos (mas, porém, portanto, embora). Os conectivos mostram a direção do raciocínio. Na hora de marcar, volte ao trecho e confira palavra por palavra.',
+'Tipos de texto mais cobrados: informativo (notícia, relato objetivo), argumentativo (opinião com argumentos) e literário (crônica, conto). No argumentativo, ache a tese (a opinião principal) e os argumentos que a sustentam.'],
+k:['A resposta precisa estar no texto ou ser dedução direta dele','Desconfie de palavras absolutas: sempre, nunca, todos, somente, exclusivamente','Conectivos mostram oposição (mas), conclusão (portanto), causa (porque), concessão (embora)','Ideia central = aquilo de que o texto todo trata, não um detalhe'],
+p:'A FGV costuma colocar alternativas que repetem palavras do texto, mas mudam o sentido. Também cria opções que extrapolam ("o autor defende que todos...") quando o texto fala de alguns.',
+fc:[['O que é extrapolação?','Ir além do que o texto diz, trazendo informação ou generalização que ele não autoriza.'],['Qual a diferença entre compreender e interpretar?','Compreender é localizar o que está escrito; interpretar é deduzir o que o texto permite concluir.'],['Que palavras pedem atenção redobrada nas alternativas?','Palavras absolutas: sempre, nunca, todos, somente, exclusivamente.']],
+q:[{q:'Texto: "Embora o número de roubos tenha caído no bairro, os moradores ainda evitam sair à noite." Pode-se concluir do texto que:',o:['os roubos aumentaram no bairro.','a sensação de insegurança persiste apesar da queda dos roubos.','os moradores nunca saem de casa.','a polícia deixou de patrulhar o bairro.','não houve mais roubos no bairro.'],a:1,c:'"Embora" indica concessão: há queda dos roubos, mas o medo continua. As demais extrapolam ("nunca", "não houve mais") ou contradizem o texto.'},
+{q:'Em um texto argumentativo, a tese é:',o:['o título do texto.','a opinião principal que o autor defende.','um exemplo usado pelo autor.','a conclusão numérica de uma pesquisa.','a primeira frase do texto, sempre.'],a:1,c:'Tese é o ponto de vista central. Nem sempre aparece na primeira frase, e exemplos servem para sustentá-la.'}]},
+
+{t:'Sinônimos, antônimos e sentido das palavras',
+r:['Sinônimos têm sentido parecido (cautela e prudência); antônimos têm sentido oposto (lícito e ilícito). Na prova, o sentido depende do contexto: a mesma palavra pode mudar de significado na frase.',
+'Polissemia é quando uma palavra tem vários sentidos ("ponto" de ônibus, "ponto" final, bater o "ponto"). Denotação é o sentido literal, de dicionário; conotação é o sentido figurado ("ele tem um coração de pedra").',
+'Parônimos são palavras parecidas na forma, mas com sentidos diferentes: descrição (descrever) e discrição (ser discreto); eminente (importante) e iminente (prestes a acontecer); comprimento (medida) e cumprimento (saudação ou execução). Homônimos têm a mesma pronúncia ou escrita: cessão (ceder), sessão (reunião) e seção (divisão).',
+'Para trocar uma palavra por outra, teste a frase inteira: o sentido e a correção gramatical precisam se manter.'],
+k:['Contexto decide o sentido','Denotação = literal; conotação = figurado','Iminente = prestes a acontecer; eminente = ilustre','Cessão (ceder), sessão (reunião), seção (parte)'],
+p:'Questões de substituição: a palavra pode até ser sinônima no dicionário, mas mudar o sentido naquela frase. Sempre releia a frase com a troca.',
+fc:[['Iminente ou eminente: "o perigo era ___"?','Iminente (prestes a acontecer).'],['Sessão, seção ou cessão: "a ___ de cinema"?','Sessão (reunião, tempo de uma atividade).'],['O que é conotação?','Uso da palavra em sentido figurado.']],
+q:[{q:'Em "O policial agiu com prudência durante a abordagem", "prudência" pode ser substituída, sem mudar o sentido, por:',o:['pressa','cautela','coragem','rigidez','imprudência'],a:1,c:'Prudência é cuidado para evitar riscos: cautela. "Imprudência" é o antônimo.'},
+{q:'Assinale a frase em que a palavra destacada está usada corretamente.',o:['O risco de desabamento era EMINENTE.','A SEÇÃO de cinema começa às 20h.','O soldado agiu com DISCRIÇÃO durante a ocorrência.','Fez o CUMPRIMENTO da rua com uma trena.','A SESSÃO de terreno foi registrada em cartório.'],a:2,c:'Discrição = qualidade de discreto. Corrigindo: iminente; sessão de cinema; comprimento da rua; cessão de terreno.'}]},
+
+{t:'Ortografia e acentuação',
+r:['Ortografia é a escrita correta das palavras. A FGV cobra palavras do dia a dia que confundem: exceção, privilégio, beneficente, mendigo, paralisar, analisar, pesquisar, cinquenta, frustrado, problema.',
+'Regras úteis: verbos terminados em -isar vêm de palavras com S (análise → analisar; pesquisa → pesquisar); com Z quando a palavra-base não tem S (real → realizar). Sufixo -ês/-esa para origem e títulos (português, princesa); -ez/-eza para substantivos abstratos vindos de adjetivos (rígido → rigidez; belo → beleza).',
+'Acentuação: oxítonas terminadas em a, e, o, em (e plurais) levam acento (sofá, café, avô, também). Paroxítonas terminadas em l, n, r, x, ps, ã, ão, i, us, um e ditongo levam acento (fácil, hífen, caráter, tórax, órfão, júri, vírus, álbum, história). Todas as proparoxítonas são acentuadas (público, lâmpada, último).',
+'Pelo Acordo Ortográfico, caiu o acento dos ditongos abertos ei e oi em paroxítonas (ideia, heroico, assembleia), do hiato oo e ee (voo, leem) e o trema (linguiça, cinquenta).'],
+k:['Análise → analisar (S); real → realizar (Z)','Toda proparoxítona é acentuada','Ideia, heroico, assembleia: sem acento após o Acordo','Voo, leem, veem: sem acento'],
+p:'"Polícia" e "história" levam acento por serem paroxítonas terminadas em ditongo, não por serem proparoxítonas. A FGV adora pedir o motivo do acento.',
+fc:[['Ideia tem acento?','Não. O Acordo tirou o acento dos ditongos abertos ei/oi em paroxítonas.'],['Por que "público" tem acento?','É proparoxítona, e toda proparoxítona é acentuada.'],['Analisar ou analizar?','Analisar, porque vem de análise (com S).']],
+q:[{q:'Assinale a palavra escrita corretamente.',o:['exceção','excessão','previlégio','beneficiente','mendingo'],a:0,c:'As formas corretas são exceção, privilégio, beneficente e mendigo.'},
+{q:'Assinale a alternativa em que todas as palavras estão corretas segundo o Acordo Ortográfico.',o:['idéia, vôo, heróico','ideia, voo, heroico','idéia, voo, heroico','ideia, vôo, heróico','ideia, voo, heróico'],a:1,c:'Sem acento: ideia e heroico (ditongo aberto em paroxítona) e voo (hiato oo).'},
+{q:'As palavras "fácil", "caráter" e "órfão" são acentuadas porque são:',o:['oxítonas terminadas em l, r e ão','paroxítonas terminadas em l, r e ão','proparoxítonas','monossílabos tônicos','hiatos'],a:1,c:'Todas são paroxítonas, com terminações (l, r, ão) que exigem acento.'}]},
+
+{t:'Classes de palavras',
+r:['São dez classes: substantivo (nomeia: soldado), adjetivo (caracteriza: rápido), artigo (o, a, um), numeral (dois, segundo), pronome (ele, este, meu), verbo (ação, estado ou fenômeno: correr, estar, chover), advérbio (circunstância: ontem, aqui, muito), preposição (liga termos: de, para, com), conjunção (liga orações: mas, porque, que) e interjeição (emoção: ufa!).',
+'A classe depende da função na frase. "O jantar estava ótimo" (jantar = substantivo, pois vem com artigo); "Vamos jantar cedo" (jantar = verbo). Isso se chama derivação imprópria.',
+'Pronomes relativos (que, o qual, cujo, onde) retomam um termo anterior: "A viatura que chegou é nova". "Cujo" indica posse e não aceita artigo depois: "o policial cujo carro" (nunca "cujo o carro"). "Onde" só para lugar físico.',
+'Conjunções são muito cobradas pelo sentido: adversativas (mas, porém, contudo, todavia, entretanto), conclusivas (logo, portanto, por isso), causais (porque, já que, visto que), concessivas (embora, ainda que, mesmo que), condicionais (se, caso) e finais (para que, a fim de que).'],
+k:['Classe depende do uso na frase','Cujo = posse, sem artigo depois','Onde = só lugar físico','Mas/porém = oposição; portanto = conclusão; embora = concessão'],
+p:'Questão clássica: trocar um conectivo por outro mantendo o sentido. "Porém" troca por "contudo", nunca por "portanto". Embora pede verbo no subjuntivo: "embora chovesse".',
+fc:[['"Cujo o" está certo?','Não. Cujo não aceita artigo depois: "cujo carro".'],['Que sentido tem "todavia"?','Oposição (adversativa), igual a mas e porém.'],['"Embora" indica o quê?','Concessão: admite um fato contrário sem impedir o principal.']],
+q:[{q:'Em "Estudou muito, PORTANTO foi aprovado", a conjunção pode ser trocada, sem mudar o sentido, por:',o:['contudo','embora','logo','porque','se'],a:2,c:'Portanto e logo são conclusivas. Contudo é adversativa, embora é concessiva, porque é causal.'},
+{q:'Assinale a frase que segue a norma-padrão.',o:['Este é o soldado cujo o irmão também é PM.','Esta é a cidade onde nasci.','Foi uma época onde tudo era difícil.','O livro que eu gosto sumiu.','A situação onde ele se meteu foi grave.'],a:1,c:'"Onde" só se usa para lugar físico (cidade). Época pede "em que"; "gostar de" pede "de que"; cujo não aceita artigo.'}]},
+
+{t:'Pontuação',
+r:['Regra de ouro da vírgula: não se separa sujeito de verbo, nem verbo de seus complementos. "Os candidatos aprovados farão o TAF" não tem vírgula nenhuma.',
+'Usa-se vírgula para: separar itens de uma enumeração; isolar o vocativo ("Soldado, apresente-se"); isolar o aposto ("Magé, cidade da Baixada, ..."); isolar expressões explicativas (isto é, ou seja, por exemplo); marcar adjunto adverbial deslocado, quando longo ("No dia da prova, chegue cedo"); antes de mas, porém, pois (explicativo); e isolar orações adjetivas explicativas.',
+'Oração adjetiva restritiva (sem vírgula) limita o grupo: "Os policiais que estavam de folga foram chamados" (só os de folga). Explicativa (com vírgula) fala de todos: "Os policiais, que estavam de folga, foram chamados" (todos estavam de folga). A vírgula muda o sentido.',
+'Ponto e vírgula separa itens longos ou orações que já têm vírgula. Dois-pontos anunciam explicação, enumeração ou citação. Travessão e parênteses isolam comentários.'],
+k:['Nunca vírgula entre sujeito e verbo','Vocativo e aposto sempre entre vírgulas','Adjunto adverbial deslocado: vírgula (obrigatória se longo)','Com vírgula = explicativa (todos); sem vírgula = restritiva (alguns)'],
+p:'A FGV pergunta se a retirada ou inclusão de vírgulas altera o sentido. Em orações adjetivas, altera: muda de "alguns" para "todos".',
+fc:[['Pode vírgula entre sujeito e verbo?','Não, mesmo que o sujeito seja longo.'],['O que é vocativo?','O chamamento: "Soldado, venha aqui". Sempre isolado por vírgula.'],['Diferença entre oração restritiva e explicativa?','Restritiva (sem vírgula) limita o grupo; explicativa (com vírgula) vale para todos.']],
+q:[{q:'Assinale a frase com pontuação correta.',o:['Os candidatos aprovados, farão o teste físico em março.','Os candidatos aprovados farão, o teste físico em março.','Em março, os candidatos aprovados farão o teste físico.','Em março os candidatos, aprovados farão o teste físico.','Os candidatos, aprovados farão o teste físico, em março.'],a:2,c:'Não se separa sujeito de verbo nem verbo de complemento. A vírgula após o adjunto adverbial deslocado é correta.'},
+{q:'"Os soldados que fizeram o curso foram promovidos." Se colocarmos vírgulas antes de "que" e depois de "curso", a frase passa a indicar que:',o:['nenhum soldado foi promovido.','somente parte dos soldados fez o curso.','todos os soldados fizeram o curso e foram promovidos.','o curso foi cancelado.','o sentido não muda.'],a:2,c:'Com vírgulas, a oração vira explicativa: a informação passa a valer para todos os soldados.'}]},
+
+{t:'Concordância verbal e nominal',
+r:['Concordância verbal: o verbo concorda com o sujeito em número e pessoa. Cuidado com o sujeito posposto (depois do verbo): "Chegaram as viaturas", e não "chegou as viaturas".',
+'Verbos impessoais ficam no singular: haver no sentido de existir ou acontecer ("Houve muitas ocorrências"), haver e fazer indicando tempo ("Faz dois anos", "Há dez dias"), e verbos de fenômeno da natureza. O auxiliar acompanha: "Deve haver vagas", "Vai fazer cinco anos". Já "existir", "ocorrer" e "acontecer" concordam normalmente: "Existem vagas".',
+'Casos especiais: com "a maioria de", "grande parte de" + plural, o verbo pode ficar no singular ou no plural. Com "um dos que", o verbo vai preferencialmente para o plural. Com sujeito composto antes do verbo, plural ("O soldado e o cabo chegaram").',
+'Concordância nominal: o adjetivo concorda com o substantivo. "Anexo", "obrigado", "mesmo" e "quite" variam ("As cópias seguem anexas"; "Ela disse: obrigada"). "Menos" e "alerta" não variam. "É proibido entrada" (sem artigo) e "É proibida a entrada" (com artigo). "Meio" como advérbio não varia: "Ela ficou meio cansada".'],
+k:['Haver (existir) e fazer (tempo): sempre singular','Deve haver / vai fazer: auxiliar também no singular','Existir concorda: existem vagas','Anexo e obrigado variam; menos nunca varia'],
+p:'"Fazem dois anos", "houveram problemas" e "devem haver vagas" são erros clássicos que a FGV coloca como alternativa.',
+fc:[['"Houveram muitos problemas" está certo?','Não. Haver no sentido de existir é impessoal: houve muitos problemas.'],['"É proibido a entrada" está certo?','Não. Com artigo, concorda: é proibida a entrada. Sem artigo: é proibido entrada.'],['"Menas" existe?','Não. "Menos" é invariável.']],
+q:[{q:'Assinale a frase que segue a norma-padrão.',o:['Fazem dois anos que ele entrou na corporação.','Houveram muitas ocorrências no fim de semana.','Faz dois anos que ele entrou na corporação.','Devem haver novas vagas no próximo edital.','Existe muitos candidatos inscritos.'],a:2,c:'Fazer (tempo) e haver (existir) são impessoais. O auxiliar também fica no singular. Existir concorda: existem muitos candidatos.'},
+{q:'Assinale a frase com concordância nominal correta.',o:['Seguem anexo os documentos.','Ela respondeu: muito obrigado.','Havia menas pessoas na fila.','As certidões seguem anexas ao processo.','Elas ficaram meias nervosas.'],a:3,c:'Anexo concorda com o substantivo (certidões anexas). Ela diz obrigada; menos é invariável; meio (advérbio) não varia.'}]},
+
+{t:'Regência e crase',
+r:['Regência é a relação entre um verbo (ou nome) e seu complemento, com ou sem preposição. Verbos muito cobrados: assistir (ver = assistir AO jogo; ajudar = assistir o doente), aspirar (desejar = aspirar AO cargo; respirar = aspirar o ar), visar (ter como objetivo = visar AO bem; mirar ou assinar = visar o alvo, visar o cheque), obedecer e desobedecer (A algo), preferir (preferir algo A outra coisa, sem "mais" e sem "do que"), chegar e ir (A um lugar, não "em"), esquecer/lembrar (esquecer algo; esquecer-se DE algo).',
+'Crase é a fusão da preposição "a" com o artigo "a" (ou com aquele, aquela, aquilo). Teste prático: troque a palavra feminina por uma masculina. Se virar "ao", tem crase. "Fui à delegacia" → "Fui ao batalhão".',
+'Crase obrigatória: em locuções femininas (às vezes, à noite, à medida que, às pressas) e na indicação de horas ("às 22h"). Proibida: antes de verbo ("começou a chover"), de palavra masculina ("a pé"), de pronomes pessoais e de tratamento ("a ele", "a Vossa Excelência"), entre palavras repetidas ("cara a cara") e com "a" no singular diante de plural ("a vítimas").',
+'Facultativa: antes de nomes próprios femininos ("Entreguei a/à Maria"), de pronomes possessivos femininos ("a/à minha casa") e depois de "até" ("até a/à praia"). "Casa" (lar) sem determinante e "terra" (chão firme) não levam crase.'],
+k:['Assistir AO jogo (ver); aspirar AO cargo (desejar)','Preferir A, sem "mais" e sem "do que"','Teste: troque por masculino; se virar "ao", tem crase','Nunca crase antes de verbo, masculino e pronome pessoal'],
+p:'"Voltei à casa" sem determinante é erro; mas "voltei à casa dos meus pais" está certo, porque a casa foi especificada.',
+fc:[['Prefiro correr "do que" nadar?','Errado. Prefiro correr A nadar.'],['Teste da crase?','Troque a palavra feminina por masculina: se virar "ao", leva crase.'],['Crase antes de horas?','Sim: às 22h, à 1h.']],
+q:[{q:'Assinale a frase em que o uso do acento grave (crase) está correto.',o:['O soldado voltou à casa depois do plantão.','Fui à delegacia e depois voltei a casa.','A ocorrência foi registrada à partir das 22h.','Entregou o relatório à ele.','Começou à chover durante a patrulha.'],a:1,c:'"Fui à delegacia" (ao batalhão). Casa (lar) sem determinante, verbo, pronome pessoal e "a partir" não levam crase.'},
+{q:'A regência está de acordo com a norma-padrão em:',o:['Prefiro mais correr do que nadar.','O candidato aspira ao cargo de soldado.','Obedeça o regulamento da corporação.','Assisti o jogo ontem à noite.','Esqueci do documento em casa.'],a:1,c:'Aspirar (desejar) pede "a". Corrigindo: prefiro correr a nadar; obedeça ao regulamento; assisti ao jogo; esqueci o documento.'},
+{q:'Assinale a frase correta quanto ao uso da crase.',o:['Ficaram frente à frente.','A reunião será às 14h.','Vou à pé para o quartel.','Refiro-me à Vossa Senhoria.','Enviou o ofício à todas as unidades.'],a:1,c:'Horas levam crase. Não há crase entre palavras repetidas, antes de masculino (pé), de pronome de tratamento e de "todas".'}]},
+
+{t:'Colocação pronominal',
+r:['Os pronomes oblíquos átonos (me, te, se, o, a, lhe, nos, vos, os, as, lhes) podem vir antes do verbo (próclise), depois (ênclise) ou no meio (mesóclise).',
+'Próclise é obrigatória quando há palavra atrativa antes do verbo: palavras negativas (não, nunca, ninguém, jamais), advérbios sem vírgula ("Aqui se trabalha"), pronomes relativos ("o que me disseram"), pronomes indefinidos ("tudo se resolve"), conjunções subordinativas ("quando me chamaram") e frases interrogativas e exclamativas ("Quem te avisou?").',
+'Ênclise é a regra quando não há palavra atrativa, e é obrigatória no início de frase: na norma-padrão, não se começa frase com pronome oblíquo ("Disseram-me", e não "Me disseram"). Também com verbo no imperativo afirmativo ("Apresente-se") e no gerúndio sem atrativo.',
+'Mesóclise só existe com futuro do presente e futuro do pretérito, quando não há palavra atrativa: "Far-se-á a prova", "Dir-lhe-ia a verdade". Se houver atrativo, volta a próclise: "Não se fará a prova". Nunca há ênclise com verbo no futuro ("farei-lhe" é erro).'],
+k:['Início de frase: nunca pronome oblíquo (norma-padrão)','Não, nunca, que, quem, quando: puxam o pronome para antes','Futuro sem atrativo: mesóclise (far-se-á)','Futuro nunca aceita ênclise'],
+p:'"Me empresta a caneta?" é comum na fala, mas errado na prova. A FGV também cobra "não fala-se", que deve ser "não se fala".',
+fc:[['"Me disseram que..." está certo na norma-padrão?','Não. Início de frase pede ênclise: Disseram-me.'],['O que é mesóclise?','Pronome no meio do verbo, só no futuro: far-se-á.'],['"Não fala-se" está certo?','Não. "Não" atrai: não se fala.']],
+q:[{q:'Segundo a norma-padrão, a colocação do pronome está correta em:',o:['Me entregaram o fardamento ontem.','Não entregaram-me o fardamento.','Disseram-me que a prova seria amanhã.','Nunca esqueceu-se do treinamento.','Quem avisou-te da escala?'],a:2,c:'Não se inicia frase com oblíquo átono. Não, nunca e quem atraem o pronome para antes do verbo.'},
+{q:'Assinale a frase correta.',o:['Farei-lhe uma visita amanhã.','Realizar-se-á a prova no domingo.','Se realizará a prova no domingo.','Não realizar-se-á a prova.','Lhe farei uma visita.'],a:1,c:'Futuro do presente sem palavra atrativa e no início: mesóclise. Com "não": não se realizará. Futuro não aceita ênclise.'}]},
+
+{t:'Sintaxe: termos da oração',
+r:['Sujeito é o termo do qual se declara algo; o predicado é o que se declara. Para achar o sujeito, pergunte ao verbo "quem?" ou "o quê?". Tipos: simples (um núcleo), composto (dois ou mais núcleos), oculto (identificado pela terminação: "Chegamos cedo"), indeterminado (verbo na 3ª pessoa do plural sem referência, ou verbo + se com preposição: "Precisa-se de soldados") e oração sem sujeito (verbos impessoais: haver, fazer tempo, fenômenos naturais).',
+'Complementos verbais: objeto direto (sem preposição: "O PM abordou o suspeito") e objeto indireto (com preposição: "Obedeça ao comandante"). Verbo transitivo direto pede OD; transitivo indireto pede OI; intransitivo não pede complemento ("O suspeito fugiu").',
+'Predicativo do sujeito liga uma característica ao sujeito por verbo de ligação (ser, estar, parecer, permanecer, ficar, continuar): "O soldado estava atento". Adjunto adverbial indica circunstância (tempo, lugar, modo, causa). Adjunto adnominal acompanha o substantivo (artigos, adjetivos, possessivos). Aposto explica um termo ("Magé, cidade da Baixada"). Vocativo é o chamamento.',
+'Voz passiva: analítica ("O suspeito foi preso pela polícia") e sintética com "se" ("Vendem-se casas" = casas são vendidas, por isso o verbo concorda: vendem-se). Com preposição, o "se" indetermina o sujeito e o verbo fica no singular: "Precisa-se de soldados".'],
+k:['Sujeito: pergunte "quem?" ao verbo','Vendem-se casas (passiva, plural); precisa-se de (indeterminado, singular)','Verbo de ligação + característica = predicativo','Oração sem sujeito: haver (existir), fazer (tempo), chover'],
+p:'"Aluga-se casas" está errado: o certo é "alugam-se casas", porque casas é sujeito paciente. Já "trata-se de casos graves" fica no singular (tem preposição).',
+fc:[['"Vende-se casas" ou "vendem-se casas"?','Vendem-se casas: voz passiva sintética, o verbo concorda com casas.'],['O que é predicativo do sujeito?','Característica ligada ao sujeito por verbo de ligação: "O soldado estava atento".'],['"Chove muito" tem sujeito?','Não. Fenômeno da natureza: oração sem sujeito.']],
+q:[{q:'Assinale a frase que segue a norma-padrão.',o:['Aluga-se salas comerciais.','Precisam-se de motoristas.','Consertam-se impressoras.','Vende-se terrenos no centro.','Tratam-se de casos graves.'],a:2,c:'Consertam-se impressoras = impressoras são consertadas (passiva, plural). Com preposição (precisa-se de, trata-se de), o verbo fica no singular.'},
+{q:'Em "O comandante parecia preocupado", o termo "preocupado" é:',o:['objeto direto','adjunto adverbial','predicativo do sujeito','aposto','vocativo'],a:2,c:'"Parecer" é verbo de ligação; "preocupado" é característica do sujeito: predicativo do sujeito.'}]},
+
+{t:'Figuras de linguagem',
+r:['Figuras de linguagem são recursos para dar expressividade. Metáfora é a comparação implícita, sem "como" ("Aquele soldado é uma rocha"). Comparação (ou símile) usa conectivo ("forte como uma rocha").',
+'Metonímia é a troca de um termo por outro com relação de proximidade: autor pela obra ("li Machado de Assis"), parte pelo todo ("não tem um teto"), marca pelo produto ("comprei um Bombril"), continente pelo conteúdo ("bebeu dois copos").',
+'Hipérbole é o exagero ("já falei um milhão de vezes"). Eufemismo suaviza algo desagradável ("ele partiu desta para melhor"). Ironia diz o contrário do que se pensa ("Que beleza, chegou atrasado de novo!"). Antítese aproxima ideias opostas ("o riso e o choro"). Paradoxo junta ideias contraditórias numa mesma afirmação ("é um contentamento descontente").',
+'Prosopopeia (personificação) dá características humanas a seres não humanos ("a cidade dormia"). Pleonasmo é a repetição de ideia: pode ser intencional (literário) ou vicioso ("subir para cima", "elo de ligação", "há anos atrás").'],
+k:['Metáfora: comparação sem "como"','Metonímia: troca por proximidade (autor/obra, parte/todo)','Hipérbole = exagero; eufemismo = suavização','Pleonasmo vicioso: subir para cima, há anos atrás'],
+p:'Antítese x paradoxo: na antítese as ideias opostas aparecem lado a lado; no paradoxo elas se contradizem na mesma afirmação.',
+fc:[['"Li Machado de Assis" é qual figura?','Metonímia (autor pela obra).'],['"A cidade dormia" é qual figura?','Prosopopeia (personificação).'],['"Há anos atrás" tem que problema?','Pleonasmo vicioso: "há" já indica passado.']],
+q:[{q:'Em "Já te falei um milhão de vezes para chegar cedo", há qual figura de linguagem?',o:['Metáfora','Hipérbole','Eufemismo','Ironia','Metonímia'],a:1,c:'Hipérbole é o exagero intencional para dar ênfase.'},
+{q:'"Ele não tem onde morar: vive sem um teto." A palavra "teto" exemplifica:',o:['metonímia, a parte pelo todo','antítese','eufemismo','prosopopeia','paradoxo'],a:0,c:'"Teto" representa a casa inteira: metonímia (parte pelo todo).'}]}
+]});
+
+</script>
+<script>
+(window.CURSO = window.CURSO || []).push({
+id:'mat', nome:'Matemática Básica', curto:'Matemática', cor:'#d97706',
+aulas:[
+{t:'Conjuntos numéricos e operações',
+r:['Naturais (N) são 0, 1, 2, 3... Inteiros (Z) incluem os negativos: ...−2, −1, 0, 1, 2... Racionais (Q) são os que podem ser escritos como fração a/b com b ≠ 0, incluindo decimais finitos (0,5) e dízimas periódicas (0,333...). Irracionais (I) não viram fração: √2, π. Reais (R) reúnem racionais e irracionais.',
+'Regra de sinais na multiplicação e divisão: sinais iguais dão positivo, sinais diferentes dão negativo. Na soma, sinais iguais somam e mantêm o sinal; sinais diferentes subtraem e ficam com o sinal do maior em módulo.',
+'Ordem das operações: primeiro parênteses, colchetes e chaves; depois potências e raízes; depois multiplicação e divisão (na ordem em que aparecem); por último soma e subtração.',
+'Potência: (−2)² = 4, mas −2² = −4 (o expoente só atinge o 2). Todo número diferente de zero elevado a zero dá 1. Dízima periódica vira fração: 0,333... = 1/3; 0,1212... = 12/99.'],
+k:['N ⊂ Z ⊂ Q ⊂ R','Sinais iguais (×, ÷) = positivo','Ordem: parênteses, potência, × ÷, + −','0,333... = 1/3 (racional)'],
+p:'A FGV gosta de expressões com potência e sinal: (−3)² = 9, mas −3² = −9. E 2 + 3 × 4 = 14, não 20.',
+fc:[['√2 é racional?','Não, é irracional (não pode ser escrito como fração).'],['Quanto é −3²?','−9. O expoente atinge só o 3.'],['Ordem das operações?','Parênteses, potências e raízes, multiplicação e divisão, soma e subtração.']],
+q:[{q:'O valor de 18 − 3 × (2 + 4) ÷ 2 é:',o:['45','27','9','0','−9'],a:2,c:'Parênteses: 6. Depois 3 × 6 = 18; 18 ÷ 2 = 9. Por fim 18 − 9 = 9.'},
+{q:'Qual número é irracional?',o:['0,25','−7','1/3','√9','√5'],a:4,c:'√9 = 3 (inteiro); 1/3 e 0,25 são racionais. √5 não é exata nem periódica: irracional.'}]},
+
+{t:'MMC, MDC e frações',
+r:['MMC (mínimo múltiplo comum) é o menor número que é múltiplo de todos. Use quando a pergunta fala em eventos que "voltam a coincidir": viaturas que passam juntas, plantões que caem no mesmo dia. MDC (máximo divisor comum) é o maior número que divide todos. Use quando a pergunta fala em "dividir em partes iguais, do maior tamanho possível".',
+'Cálculo pela fatoração: decomponha em primos. MMC = produto dos fatores com maior expoente; MDC = produto dos fatores comuns com menor expoente. Ex.: 12 = 2²·3 e 18 = 2·3². MMC = 2²·3² = 36; MDC = 2·3 = 6. Propriedade: MMC × MDC = produto dos dois números (36 × 6 = 216 = 12 × 18).',
+'Frações: para somar ou subtrair, iguale os denominadores (pelo MMC). Para multiplicar, multiplique numerador com numerador e denominador com denominador. Para dividir, mantenha a primeira e multiplique pelo inverso da segunda.',
+'Fração de um número: 3/4 de 200 = 200 ÷ 4 × 3 = 150.'],
+k:['"Voltam a coincidir" = MMC','"Maior pedaço igual possível" = MDC','Soma de frações: iguale denominadores','Divisão de frações: multiplica pelo inverso'],
+p:'Problemas de MMC com horário: some o MMC ao horário inicial. Se o MMC der 90 minutos, a próxima coincidência é 1h30 depois.',
+fc:[['Quando usar MMC?','Quando algo volta a acontecer junto (coincidências periódicas).'],['Quando usar MDC?','Ao dividir em partes iguais do maior tamanho possível.'],['Como dividir 2/3 por 4/5?','2/3 × 5/4 = 10/12 = 5/6.']],
+q:[{q:'Duas viaturas passam por uma praça, uma a cada 12 minutos e outra a cada 18 minutos. Se passaram juntas às 8h, voltarão a passar juntas às:',o:['8h30','8h36','8h54','9h00','9h36'],a:1,c:'MMC(12, 18) = 36. 8h + 36 min = 8h36.'},
+{q:'Um almoxarifado tem 48 coletes e 72 lanternas. Quer montar kits iguais, com o maior número de kits possível, sem sobrar nada. Quantos kits?',o:['6','12','24','36','144'],a:2,c:'MDC(48, 72) = 24 kits, cada um com 2 coletes e 3 lanternas.'},
+{q:'O resultado de 1/2 + 2/3 é:',o:['3/5','3/6','7/6','2/6','5/6'],a:2,c:'MMC de 2 e 3 = 6. 3/6 + 4/6 = 7/6.'}]},
+
+{t:'Razão, proporção e regra de três',
+r:['Razão é a divisão entre duas grandezas (a/b). Proporção é a igualdade entre duas razões: a/b = c/d, e nela o produto dos meios é igual ao dos extremos (a·d = b·c).',
+'Grandezas diretamente proporcionais crescem juntas (mais horas de trabalho, mais salário). Inversamente proporcionais vão em sentidos opostos (mais policiais, menos tempo para a mesma tarefa).',
+'Regra de três simples: monte a tabela, identifique se é direta ou inversa, e resolva. Direta: multiplica em cruz. Inversa: inverte uma das colunas antes (ou multiplica em linha).',
+'Regra de três composta: coloque a incógnita numa coluna e compare cada outra grandeza com ela, separadamente, marcando se é direta ou inversa. Depois monte a proporção invertendo as inversas.',
+'Divisão proporcional: para dividir 120 na razão 1:3, some as partes (1 + 3 = 4), divida (120 ÷ 4 = 30) e multiplique (30 e 90).'],
+k:['Proporção: produto dos meios = produto dos extremos','Mais trabalhadores, menos tempo: inversa','Composta: compare cada grandeza com a incógnita','Divisão proporcional: some as partes primeiro'],
+p:'O erro mais comum é tratar como direta uma relação inversa. Pergunte sempre: se uma aumenta, a outra aumenta ou diminui?',
+fc:[['Mais policiais para a mesma ronda: relação direta ou inversa com o tempo?','Inversa: mais policiais, menos tempo.'],['Dividir 200 na razão 2:3?','Partes = 5; 200 ÷ 5 = 40; resultado 80 e 120.'],['Propriedade da proporção?','Produto dos meios = produto dos extremos.']],
+q:[{q:'Seis policiais fazem a ronda de uma área em 8 horas. No mesmo ritmo, 4 policiais fariam a mesma ronda em:',o:['5h20','10 horas','12 horas','14 horas','16 horas'],a:2,c:'Inversa: 6 × 8 = 48 horas-policial; 48 ÷ 4 = 12 horas.'},
+{q:'Num concurso com 120 candidatos, a razão entre aprovados e reprovados foi 1:3. Quantos foram aprovados?',o:['20','30','40','60','90'],a:1,c:'1 + 3 = 4 partes; 120 ÷ 4 = 30 aprovados (e 90 reprovados).'},
+{q:'Uma impressora imprime 150 páginas em 5 minutos. Em 12 minutos, no mesmo ritmo, imprime:',o:['300','320','360','400','450'],a:2,c:'Direta: 150/5 = 30 páginas por minuto; 30 × 12 = 360.'}]},
+
+{t:'Porcentagem',
+r:['Porcentagem é uma razão de denominador 100: 25% = 25/100 = 0,25. Para calcular x% de um valor, multiplique pelo decimal: 15% de 80 = 0,15 × 80 = 12.',
+'Aumento e desconto com fator multiplicativo: aumentar 20% é multiplicar por 1,20; descontar 20% é multiplicar por 0,80. Aumentos e descontos sucessivos se multiplicam: +10% e depois −10% dá 1,10 × 0,90 = 0,99, ou seja, 1% a menos que o original.',
+'Variação percentual: (valor final − valor inicial) ÷ valor inicial × 100. Se algo passou de 50 para 65, a variação foi 15/50 = 30%.',
+'Achar o valor original: se após um aumento de 25% o preço ficou R$ 100, o original é 100 ÷ 1,25 = R$ 80 (e não 75).'],
+k:['x% = x/100','Aumento de 20% = × 1,20; desconto de 20% = × 0,80','Sucessivos: multiplica os fatores','Variação = diferença ÷ valor inicial'],
+p:'Aumento de 10% seguido de desconto de 10% não volta ao valor original: dá 1% a menos. A FGV usa muito essa armadilha.',
+fc:[['Fator de um desconto de 15%?','0,85.'],['+10% e depois −10% dá quanto do original?','99% (1,1 × 0,9 = 0,99).'],['Preço com 25% de aumento ficou R$ 100. Original?','R$ 80 (100 ÷ 1,25).']],
+q:[{q:'Um produto custava R$ 80,00. O preço subiu 15% e depois teve desconto de 10% sobre o novo valor. O preço final é:',o:['R$ 84,00','R$ 82,80','R$ 80,00','R$ 83,20','R$ 81,60'],a:1,c:'80 × 1,15 = 92; 92 × 0,90 = 82,80.'},
+{q:'O número de ocorrências passou de 40 para 30 em um mês. A redução percentual foi de:',o:['10%','20%','25%','30%','33%'],a:2,c:'Diferença 10; 10 ÷ 40 = 0,25 = 25%. A base é o valor inicial.'},
+{q:'Depois de um reajuste de 20%, um salário passou a R$ 3.600. Antes do reajuste, ele era de:',o:['R$ 2.880','R$ 2.900','R$ 3.000','R$ 3.100','R$ 3.240'],a:2,c:'3.600 ÷ 1,20 = 3.000. Tirar 20% de 3.600 (2.880) é o erro clássico.'}]},
+
+{t:'Conjuntos e média',
+r:['Conjunto é uma coleção de elementos. União (A ∪ B) junta tudo; interseção (A ∩ B) pega o que é comum; diferença (A − B) pega o que está em A e não em B. Número de elementos da união: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).',
+'Problemas com diagrama de Venn: comece sempre pela interseção (a parte do meio), depois preencha "só A" e "só B" subtraindo. Não esqueça quem não está em nenhum conjunto.',
+'Média aritmética: soma dos valores ÷ quantidade. Média ponderada: cada valor multiplicado pelo peso, somado e dividido pela soma dos pesos. Ex.: na PMERJ (edital 2023), nota final = objetiva × 0,8 + redação × 0,2.',
+'Mediana é o valor do meio com os dados em ordem (com quantidade par, média dos dois centrais). Moda é o valor que mais se repete.'],
+k:['n(A∪B) = n(A) + n(B) − n(A∩B)','Venn: comece pela interseção','Média = soma ÷ quantidade','Mediana: ordene primeiro'],
+p:'Quem esquece de subtrair a interseção conta as pessoas duas vezes. E a mediana exige colocar os números em ordem antes.',
+fc:[['Fórmula da união de dois conjuntos?','n(A∪B) = n(A) + n(B) − n(A∩B).'],['Mediana de 3, 9, 5, 7?','Ordenando: 3, 5, 7, 9. Média dos centrais: 6.'],['O que é moda?','O valor que mais se repete.']],
+q:[{q:'Numa turma de 50 alunos, 30 estudam Português, 25 estudam Direito e 10 estudam os dois. Quantos não estudam nenhum dos dois?',o:['0','5','10','15','20'],a:1,c:'União = 30 + 25 − 10 = 45. Nenhum = 50 − 45 = 5.'},
+{q:'Um candidato tirou 6, 7 e 8 em três simulados. Quanto precisa tirar no quarto para ficar com média 7,5?',o:['7,5','8','8,5','9','10'],a:3,c:'Média 7,5 em 4 provas = soma 30. Já tem 21; falta 9.'},
+{q:'Com nota final = objetiva × 0,8 + redação × 0,2, quem tira 70 na objetiva e 60 na redação fica com:',o:['62','65','66','68','70'],a:3,c:'70 × 0,8 = 56; 60 × 0,2 = 12; total 68.'}]},
+
+{t:'Equações e sistemas do 1º grau',
+r:['Equação do 1º grau: ax + b = c. Isole o x passando os termos para o outro lado com a operação inversa. Ex.: 3x + 5 = 2x + 12 → 3x − 2x = 12 − 5 → x = 7.',
+'Para resolver problemas, traduza o texto: "o dobro de um número" = 2x; "um número somado a 5" = x + 5; "a terça parte" = x/3; "o consecutivo" = x + 1.',
+'Sistema de duas equações: pelo método da adição, some (ou subtraia) as equações para eliminar uma letra. Ex.: x + y = 20 e x − y = 4 → somando, 2x = 24, x = 12 e y = 8. Pelo método da substituição, isole uma letra numa equação e substitua na outra.',
+'Problemas típicos: idades, preços de dois itens, quantidade de cédulas, pontos em provas com acerto e erro.'],
+k:['Passou para o outro lado: operação inversa','Dobro = 2x; metade = x/2; consecutivo = x + 1','Adição: elimina uma letra somando as equações','Sempre confira substituindo a resposta'],
+p:'Confira a resposta no enunciado original: se pedem o "maior número" ou "y", não marque o x por pressa.',
+fc:[['Resolva 5x − 3 = 2x + 9','3x = 12, x = 4.'],['"O triplo de um número menos 4"?','3x − 4.'],['x + y = 10 e x − y = 2?','x = 6, y = 4.']],
+q:[{q:'Se 3x + 5 = 2x + 12, então x vale:',o:['5','6','7','8','17'],a:2,c:'3x − 2x = 12 − 5, logo x = 7.'},
+{q:'Uma lanchonete vende salgado e suco. Dois salgados e um suco custam R$ 16; um salgado e um suco custam R$ 10. O preço do suco é:',o:['R$ 3','R$ 4','R$ 5','R$ 6','R$ 7'],a:1,c:'Subtraindo: 1 salgado = R$ 6. Então suco = 10 − 6 = R$ 4.'},
+{q:'A soma de dois números é 20 e a diferença entre eles é 4. O maior deles é:',o:['8','10','12','14','16'],a:2,c:'x + y = 20 e x − y = 4: 2x = 24, x = 12.'}]},
+
+{t:'Sistema métrico e unidades',
+r:['Comprimento: km, hm, dam, m, dm, cm, mm. Cada passo para a direita multiplica por 10; para a esquerda, divide por 10. 2,4 km = 2.400 m.',
+'Área: cada passo vale 100 (1 m² = 10.000 cm²). Volume: cada passo vale 1.000 (1 m³ = 1.000 dm³). Capacidade: 1 dm³ = 1 litro; 1 m³ = 1.000 litros; 1 cm³ = 1 mL.',
+'Massa: kg, g, mg (1 kg = 1.000 g). Tempo não é decimal: 1 h = 60 min; 0,5 h = 30 min; 1,2 h = 1h12min (0,2 × 60 = 12).',
+'Velocidade média = distância ÷ tempo. Para converter km/h em m/s, divida por 3,6; de m/s para km/h, multiplique por 3,6.'],
+k:['Comprimento ×10, área ×100, volume ×1.000','1 dm³ = 1 L; 1 m³ = 1.000 L','1,5 h = 1h30 (tempo não é decimal)','km/h ÷ 3,6 = m/s'],
+p:'Converter 1,2 hora em "1h20" é erro: 0,2 h = 12 min. A FGV também troca área (×100) por comprimento (×10).',
+fc:[['Quantos litros cabem em 1 m³?','1.000 litros.'],['0,75 h em minutos?','45 minutos.'],['72 km/h em m/s?','20 m/s (72 ÷ 3,6).']],
+q:[{q:'Quem corre 2.400 m em exatamente 12 minutos mantém velocidade média de:',o:['10 km/h','12 km/h','14 km/h','20 km/h','24 km/h'],a:1,c:'2,4 km em 0,2 h: 2,4 ÷ 0,2 = 12 km/h.'},
+{q:'Uma caixa d\'água tem 2 m de comprimento, 1,5 m de largura e 1 m de altura. Sua capacidade é de:',o:['300 L','450 L','1.500 L','3.000 L','30.000 L'],a:3,c:'Volume = 2 × 1,5 × 1 = 3 m³ = 3.000 litros.'},
+{q:'Um plantão durou 7,25 horas. Isso equivale a:',o:['7h25','7h15','7h02','7h45','7h30'],a:1,c:'0,25 h × 60 = 15 min. Logo, 7h15.'}]},
+
+{t:'Geometria básica e Pitágoras',
+r:['Perímetro é a soma dos lados. Áreas: quadrado = lado²; retângulo = base × altura; triângulo = (base × altura) ÷ 2; círculo = π × r²; trapézio = (base maior + base menor) × altura ÷ 2. Comprimento da circunferência = 2πr.',
+'Soma dos ângulos internos de um triângulo = 180°; de um quadrilátero = 360°. Ângulo reto = 90°.',
+'Teorema de Pitágoras (só no triângulo retângulo): hipotenusa² = cateto² + cateto². A hipotenusa é o lado oposto ao ângulo reto, o maior. Trios famosos: 3-4-5, 6-8-10, 5-12-13.',
+'Volume do cubo = aresta³; do paralelepípedo = comprimento × largura × altura; do cilindro = π × r² × altura.'],
+k:['Triângulo: área = base × altura ÷ 2','Pitágoras: a² = b² + c²','Trios: 3-4-5, 6-8-10, 5-12-13','Soma dos ângulos do triângulo = 180°'],
+p:'Se dobrar o lado de um quadrado, a área quadruplica (não dobra). Em escalas, área varia com o quadrado e volume com o cubo.',
+fc:[['Catetos 5 e 12: hipotenusa?','13.'],['Área de um triângulo de base 10 e altura 6?','30.'],['Se o lado dobra, a área do quadrado...?','Quadruplica.']],
+q:[{q:'Um triângulo retângulo tem catetos de 6 m e 8 m. A hipotenusa mede:',o:['9 m','10 m','12 m','14 m','100 m'],a:1,c:'6² + 8² = 100; a raiz de 100 é 10.'},
+{q:'Um terreno retangular mede 20 m por 15 m. Quantos metros de cerca são necessários para contorná-lo?',o:['35 m','50 m','70 m','150 m','300 m'],a:2,c:'Perímetro = 2 × (20 + 15) = 70 m. 300 m² é a área.'},
+{q:'Uma escada de 5 m está apoiada num muro, com o pé a 3 m da base do muro. A altura que ela alcança no muro é:',o:['2 m','3 m','4 m','6 m','8 m'],a:2,c:'Pitágoras: 5² = 3² + h² → h² = 16 → h = 4 m.'}]},
+
+{t:'Probabilidade',
+r:['Probabilidade = casos favoráveis ÷ casos possíveis. Varia de 0 (impossível) a 1 (certo), ou de 0% a 100%.',
+'Evento complementar: P(não A) = 1 − P(A). Muitas vezes é mais fácil calcular o "não". Ex.: chance de não sair 6 no dado = 1 − 1/6 = 5/6.',
+'Eventos independentes que acontecem juntos ("e"): multiplique. Chance de duas caras em duas moedas = 1/2 × 1/2 = 1/4. Eventos que se excluem ("ou"): some. Chance de sair 1 ou 2 no dado = 1/6 + 1/6 = 1/3.',
+'Sem reposição, o total diminui: duas retiradas de uma urna com 3 azuis e 2 vermelhas, ambas azuis = 3/5 × 2/4 = 6/20 = 3/10.',
+'Princípio fundamental da contagem: se uma escolha tem m opções e outra tem n, juntas têm m × n combinações.'],
+k:['P = favoráveis ÷ possíveis','P(não A) = 1 − P(A)','"E" multiplica; "ou" (exclusivos) soma','Sem reposição: total diminui'],
+p:'Em retiradas sem reposição, o denominador muda na segunda retirada. Quem mantém o mesmo total erra.',
+fc:[['Chance de não sair 6 num dado?','5/6.'],['Duas moedas, duas caras?','1/4.'],['3 camisas e 4 calças: quantas combinações?','12.']],
+q:[{q:'Uma urna tem 3 bolas azuis, 5 vermelhas e 2 brancas. Sorteando uma bola, a probabilidade de ela NÃO ser vermelha é:',o:['1/5','3/10','1/2','3/5','7/10'],a:2,c:'Não vermelhas: 5 de 10 = 1/2.'},
+{q:'Lançando um dado duas vezes, a probabilidade de sair 6 nas duas é:',o:['1/6','1/12','1/18','1/36','2/6'],a:3,c:'Eventos independentes: 1/6 × 1/6 = 1/36.'},
+{q:'De um grupo de 4 soldados e 3 cabos, sorteiam-se 2 pessoas, uma após a outra, sem reposição. A probabilidade de as duas serem cabos é:',o:['1/7','2/7','3/7','9/49','1/2'],a:0,c:'3/7 × 2/6 = 6/42 = 1/7.'}]},
+
+{t:'Raciocínio lógico',
+r:['Proposição é uma frase que pode ser verdadeira ou falsa. Conectivos: "e" (conjunção, só é verdadeira se as duas forem), "ou" (disjunção, só é falsa se as duas forem), "se... então" (condicional, só é falsa quando a primeira é verdadeira e a segunda falsa).',
+'Negações mais cobradas: negar "todos" é "algum não"; negar "nenhum" é "algum"; negar "A e B" é "não A ou não B"; negar "A ou B" é "não A e não B"; negar "se A, então B" é "A e não B".',
+'Equivalência da condicional: "Se chove, então a rua molha" equivale a "Se a rua não molhou, então não choveu" (contrapositiva) e a "Não chove ou a rua molha".',
+'Sequências: procure o padrão (soma constante, multiplicação, alternância, letras do alfabeto). Problemas de "quem mente": teste cada hipótese e veja qual não gera contradição.'],
+k:['Negação de "todos" = "algum não"','¬(A e B) = ¬A ou ¬B','¬(Se A então B) = A e ¬B','Contrapositiva: se ¬B, então ¬A'],
+p:'A negação de "Todos os candidatos passaram" NÃO é "Nenhum candidato passou". É "Algum candidato não passou".',
+fc:[['Negação de "Todo PM é atento"?','Algum PM não é atento.'],['Quando "Se A então B" é falsa?','Quando A é verdadeira e B é falsa.'],['Equivalente de "Se estudo, passo"?','Se não passei, não estudei.']],
+q:[{q:'A negação de "Todos os soldados estão em serviço" é:',o:['Nenhum soldado está em serviço.','Todos os soldados estão de folga.','Algum soldado não está em serviço.','Algum soldado está em serviço.','Nenhum soldado está de folga.'],a:2,c:'Negar "todos" é dizer que pelo menos um não: "algum não".'},
+{q:'"Se o candidato estudou, então foi aprovado." Uma frase equivalente é:',o:['Se foi aprovado, então estudou.','Se não estudou, então não foi aprovado.','Se não foi aprovado, então não estudou.','Estudou e não foi aprovado.','Não estudou e foi aprovado.'],a:2,c:'A contrapositiva (se não B, então não A) é equivalente. As opções A e B são erros clássicos.'},
+{q:'Na sequência 2, 5, 11, 23, 47, ..., o próximo número é:',o:['71','89','94','95','96'],a:3,c:'Cada termo é o dobro do anterior mais 1: 47 × 2 + 1 = 95.'}]}
+]});
+
+</script>
+<script>
+(window.CURSO = window.CURSO || []).push({
+id:'dh', nome:'Noções de Direitos Humanos', curto:'Direitos Humanos', cor:'#059669',
+aulas:[
+{t:'Conceito, características e gerações',
+r:['Direitos humanos são os direitos básicos de toda pessoa, pelo simples fato de ser humana, fundados na dignidade da pessoa humana. Quando estão escritos na Constituição de um país, costumam ser chamados de direitos fundamentais.',
+'Características cobradas: universalidade (valem para todos), inalienabilidade (não se vendem nem se transferem), imprescritibilidade (não se perdem com o tempo), irrenunciabilidade (ninguém pode abrir mão deles), indivisibilidade e interdependência (formam um conjunto, um depende do outro), historicidade (foram conquistados ao longo da história) e relatividade (não são absolutos: podem ser limitados quando entram em conflito com outros direitos).',
+'Gerações (ou dimensões): a 1ª trata da liberdade (direitos civis e políticos: vida, liberdade de expressão, voto), exigindo que o Estado não interfira. A 2ª trata da igualdade (direitos sociais, econômicos e culturais: saúde, educação, trabalho), exigindo ação do Estado. A 3ª trata da fraternidade ou solidariedade (direitos difusos: meio ambiente, paz, desenvolvimento). O lema da Revolução Francesa ajuda a lembrar: liberdade, igualdade, fraternidade.',
+'As gerações não se substituem: elas se somam. Por isso muitos autores preferem o termo "dimensões".'],
+k:['Base: dignidade da pessoa humana','Não são absolutos (relatividade)','1ª liberdade, 2ª igualdade, 3ª fraternidade','Gerações se somam, não se substituem'],
+p:'"Os direitos humanos são absolutos" é afirmação errada. Mesmo o direito à vida tem exceção na CF (pena de morte em caso de guerra declarada).',
+fc:[['Direitos sociais são de qual geração?','2ª geração (igualdade).'],['Meio ambiente é direito de qual geração?','3ª geração (fraternidade/solidariedade).'],['Direitos humanos são absolutos?','Não. Podem ser limitados (característica da relatividade).']],
+q:[{q:'Os direitos à saúde, à educação e ao trabalho são classicamente ligados à:',o:['1ª geração, de liberdade','2ª geração, de igualdade','3ª geração, de fraternidade','4ª geração, de democracia','nenhuma geração, por serem deveres do cidadão'],a:1,c:'Direitos sociais exigem prestação do Estado: 2ª geração, ligada à igualdade.'},
+{q:'NÃO é característica dos direitos humanos:',o:['universalidade','imprescritibilidade','inalienabilidade','caráter absoluto','indivisibilidade'],a:3,c:'Os direitos humanos são relativos: podem sofrer limites em conflito com outros direitos.'}]},
+
+{t:'Declaração Universal dos Direitos Humanos (DUDH)',
+r:['A DUDH foi adotada pela Assembleia Geral da ONU em 10 de dezembro de 1948, pela Resolução 217 A (III), depois dos horrores da Segunda Guerra. Tem preâmbulo e 30 artigos.',
+'Natureza: é uma resolução, não um tratado. Por isso, formalmente não obriga os Estados como um tratado obrigaria (é chamada de soft law), mas tem enorme força moral e inspirou constituições e tratados posteriores.',
+'Artigos mais cobrados: art. 1º (todos nascem livres e iguais em dignidade e direitos), art. 3º (direito à vida, à liberdade e à segurança pessoal), art. 5º (ninguém será submetido a tortura nem a tratamento cruel, desumano ou degradante), art. 9º (ninguém será arbitrariamente preso, detido ou exilado), art. 11 (presunção de inocência até que se prove a culpa), art. 13 (liberdade de locomoção e direito de deixar qualquer país, inclusive o próprio).',
+'Também prevê direito a nacionalidade (art. 15), asilo contra perseguição (art. 14, que não vale para crimes comuns), liberdade de pensamento e religião (art. 18), de opinião e expressão (art. 19), reunião pacífica (art. 20), trabalho (art. 23) e educação (art. 26).'],
+k:['10/12/1948, Assembleia Geral da ONU','30 artigos; é resolução, não tratado','Art. 5º: proíbe tortura e tratamento degradante','Art. 11: presunção de inocência'],
+p:'A DUDH não foi criada pelo Conselho de Segurança e não é tratado internacional. A FGV troca esses detalhes nas alternativas.',
+fc:[['Quantos artigos tem a DUDH?','30.'],['Quem adotou a DUDH?','A Assembleia Geral da ONU, em 1948.'],['A DUDH é um tratado?','Não, é uma resolução (soft law).']],
+q:[{q:'A Declaração Universal dos Direitos Humanos foi adotada:',o:['pelo Congresso Nacional em 1988.','pela Assembleia Geral da ONU em 1948.','pela OEA em 1969.','pelo Conselho de Segurança da ONU em 1945.','pelo Tribunal Penal Internacional em 2002.'],a:1,c:'Resolução 217 A (III) da Assembleia Geral, de 10/12/1948.'},
+{q:'Segundo a DUDH, o direito de procurar asilo em outros países:',o:['vale para qualquer pessoa, inclusive processada por crime comum.','não pode ser invocado em caso de processo motivado por crimes de direito comum.','é exclusivo de chefes de Estado.','foi revogado em 1966.','depende de autorização da ONU.'],a:1,c:'O art. 14 garante asilo contra perseguição, mas não para processos por crimes comuns ou atos contrários aos propósitos da ONU.'}]},
+
+{t:'CF, art. 5º (parte 1): direitos individuais',
+r:['O art. 5º garante a brasileiros e estrangeiros residentes a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à propriedade. O STF estende essa proteção também a estrangeiros de passagem.',
+'Incisos-chave: II (ninguém é obrigado a fazer ou deixar de fazer algo senão em virtude de lei); III (ninguém será submetido a tortura nem a tratamento desumano ou degradante); IV (livre a manifestação do pensamento, vedado o anonimato); X (inviolabilidade da intimidade, vida privada, honra e imagem).',
+'XI: a casa é asilo inviolável. Pode-se entrar sem consentimento do morador em flagrante delito, desastre ou para prestar socorro (a qualquer hora), ou por determinação judicial (somente durante o dia).',
+'XII: sigilo de correspondência e comunicações. As comunicações telefônicas podem ser interceptadas só por ordem judicial, para investigação criminal ou instrução processual penal. XVI: reunião pacífica, sem armas, em locais abertos, independe de autorização, bastando aviso prévio à autoridade.',
+'Crimes com tratamento especial: racismo é inafiançável e imprescritível (XLII); tortura, tráfico de drogas, terrorismo e hediondos são inafiançáveis e insuscetíveis de graça ou anistia (XLIII, lembre "3TH"); ação de grupos armados contra a ordem constitucional é inafiançável e imprescritível (XLIV).'],
+k:['Casa: flagrante, desastre, socorro (qualquer hora); ordem judicial (só de dia)','Reunião: sem armas, sem autorização, com aviso prévio','Racismo e grupos armados: imprescritíveis','3TH (tortura, tráfico, terrorismo, hediondos): sem fiança, graça ou anistia'],
+p:'Tortura NÃO é imprescritível pela CF; só racismo e ação de grupos armados são. A FGV troca essas listas.',
+fc:[['Quando a polícia pode entrar na casa à noite sem consentimento?','Flagrante delito, desastre ou para prestar socorro.'],['Quais crimes são imprescritíveis na CF?','Racismo e ação de grupos armados contra a ordem constitucional.'],['Reunião pública precisa de autorização?','Não, só de aviso prévio à autoridade.']],
+q:[{q:'Pela Constituição (art. 5º, XI), sem consentimento do morador e sem ordem judicial, é possível entrar na casa durante a noite:',o:['para cumprir mandado de busca.','em caso de flagrante delito.','para fiscalização de rotina.','por ordem verbal do comandante.','em nenhuma hipótese.'],a:1,c:'Flagrante, desastre e socorro autorizam a entrada a qualquer hora. Ordem judicial, só de dia.'},
+{q:'Segundo a CF, é crime inafiançável e imprescritível:',o:['a tortura','o tráfico de drogas','o racismo','o terrorismo','o homicídio qualificado'],a:2,c:'Imprescritíveis: racismo e ação de grupos armados. Tortura, tráfico, terrorismo e hediondos são inafiançáveis e sem graça ou anistia, mas prescrevem.'},
+{q:'Segundo o art. 5º da Constituição, é correto afirmar que:',o:['a tortura é permitida em casos excepcionais.','ninguém será submetido a tortura nem a tratamento desumano ou degradante.','o tratamento degradante é permitido a presos condenados.','a proibição de tortura vale só para estrangeiros.','a tortura só é proibida em tempo de paz.'],a:1,c:'Art. 5º, III, sem exceções.'}]},
+
+{t:'CF, art. 5º (parte 2): prisão e garantias',
+r:['LXI: ninguém será preso senão em flagrante delito ou por ordem escrita e fundamentada de autoridade judiciária competente, salvo transgressão militar ou crime propriamente militar.',
+'Direitos do preso: a prisão e o local onde está serão comunicados imediatamente ao juiz e à família ou pessoa indicada (LXII); o preso será informado de seus direitos, entre eles o de permanecer calado, com assistência da família e de advogado (LXIII); tem direito a saber quem o prendeu e quem o interrogou (LXIV); a prisão ilegal será imediatamente relaxada pelo juiz (LXV). É assegurado ao preso o respeito à integridade física e moral (XLIX).',
+'LVII: ninguém será considerado culpado até o trânsito em julgado de sentença penal condenatória (presunção de inocência). LVIII: quem tem identificação civil não será submetido a identificação criminal, salvo nos casos previstos em lei.',
+'Penas proibidas (XLVII): de morte (salvo guerra declarada), de caráter perpétuo, de trabalhos forçados, de banimento e cruéis. Prisão civil por dívida: só a do devedor de pensão alimentícia (a do depositário infiel é proibida pela Súmula Vinculante 25).',
+'Remédios constitucionais: habeas corpus (liberdade de locomoção), mandado de segurança (direito líquido e certo), habeas data (informações pessoais em bancos de dados), mandado de injunção (falta de norma que impede exercer um direito) e ação popular (anular ato lesivo ao patrimônio público, proposta por qualquer cidadão).'],
+k:['Prisão: flagrante ou ordem judicial escrita e fundamentada','Comunicação imediata ao juiz e à família','Direito ao silêncio e a saber quem prendeu','Habeas corpus protege a locomoção'],
+p:'Transgressão militar e crime propriamente militar são exceção à exigência de ordem judicial (LXI). Questões de PM adoram esse detalhe.',
+fc:[['Qual remédio protege a liberdade de locomoção?','Habeas corpus.'],['Única prisão civil por dívida permitida?','Devedor de pensão alimentícia.'],['A quem a prisão deve ser comunicada?','Imediatamente ao juiz e à família ou pessoa indicada.']],
+q:[{q:'Segundo a Constituição, ninguém será preso senão em flagrante delito ou por ordem escrita e fundamentada de:',o:['autoridade policial.','autoridade judiciária competente.','membro do Ministério Público.','comandante do batalhão.','governador do Estado.'],a:1,c:'Art. 5º, LXI. A ressalva são a transgressão militar e o crime propriamente militar.'},
+{q:'Ao ser preso, o cidadão deve ser informado de seus direitos, entre eles o de:',o:['escolher o delegado do caso.','permanecer calado.','não ser algemado em hipótese alguma.','ser solto em 2 horas.','não ser identificado.'],a:1,c:'Art. 5º, LXIII.'},
+{q:'O remédio constitucional adequado para quem sofre ameaça de prisão ilegal é:',o:['mandado de segurança','habeas data','habeas corpus','ação popular','mandado de injunção'],a:2,c:'Habeas corpus protege a liberdade de locomoção, inclusive de forma preventiva.'}]},
+
+{t:'Lei de Tortura (Lei 9.455/97)',
+r:['Tortura-prova (art. 1º, I, a): constranger alguém com violência ou grave ameaça, causando sofrimento físico ou mental, para obter informação, declaração ou confissão. Também é tortura fazê-lo para provocar ação ou omissão criminosa (b) ou em razão de discriminação racial ou religiosa (c). Pena: reclusão de 2 a 8 anos.',
+'Tortura-castigo (art. 1º, II): submeter alguém que está sob sua guarda, poder ou autoridade, com violência ou grave ameaça, a intenso sofrimento físico ou mental, como castigo pessoal ou medida de caráter preventivo. Também é tortura submeter preso a sofrimento por ato não previsto em lei (§ 1º).',
+'Omissão (§ 2º): quem se omite diante dessas condutas, quando tinha o dever de evitá-las ou apurá-las, responde com detenção de 1 a 4 anos. Se resulta lesão grave, a pena sobe; se resulta morte, a reclusão é de 8 a 16 anos (§ 3º).',
+'Aumento de 1/6 a 1/3 (§ 4º): se cometido por agente público, contra criança, gestante, pessoa com deficiência, adolescente ou maior de 60 anos, ou mediante sequestro. Efeitos (§ 5º): a condenação leva à perda do cargo e à interdição para exercê-lo pelo dobro do prazo da pena.',
+'§ 6º: tortura é inafiançável e insuscetível de graça ou anistia. A lei também se aplica a crime cometido fora do Brasil se a vítima for brasileira ou o agente estiver em local sob jurisdição brasileira (art. 2º).'],
+k:['Qualquer pessoa pode praticar (crime comum)','Agente público: aumento de pena, não requisito','Omissão de quem devia evitar: detenção de 1 a 4 anos','Condenação: perda do cargo + interdição pelo dobro da pena'],
+p:'Tortura é crime comum: não precisa ser policial. E a omissão tem pena menor (detenção) do que a tortura em si (reclusão).',
+fc:[['Tortura exige ser agente público?','Não. Ser agente público só aumenta a pena.'],['Efeito da condenação para o servidor?','Perda do cargo e interdição pelo dobro do prazo da pena.'],['O que é tortura-castigo?','Intenso sofrimento imposto a quem está sob guarda ou autoridade, como castigo ou medida preventiva.']],
+q:[{q:'Segundo a Lei 9.455/97, o crime de tortura é:',o:['afiançável, mas insuscetível de anistia.','inafiançável e insuscetível de graça ou anistia.','prescritível em 2 anos.','crime apenas se praticado por agente público.','punido apenas com multa.'],a:1,c:'Art. 1º, § 6º.'},
+{q:'Pela Lei 9.455/97, constranger alguém com violência ou grave ameaça, causando sofrimento físico ou mental, para obter uma confissão, é:',o:['abuso de autoridade apenas.','constrangimento ilegal.','crime de tortura.','lesão corporal leve.','fato atípico, se o autor for policial.'],a:2,c:'Art. 1º, I, "a": tortura-prova.'},
+{q:'O policial que presencia colega torturando um preso e nada faz, tendo o dever de evitar a conduta:',o:['não comete crime.','responde por omissão, com pena de detenção.','responde como autor da tortura, com a mesma pena.','comete apenas transgressão disciplinar.','responde por abuso de autoridade apenas.'],a:1,c:'Art. 1º, § 2º: omissão de quem tinha o dever de evitar ou apurar, detenção de 1 a 4 anos.'}]},
+
+{t:'Uso da força: Lei 13.060/14 e Decreto 12.341/24',
+r:['A Lei 13.060/14 disciplina o uso dos instrumentos de menor potencial ofensivo pelos agentes de segurança pública. O art. 2º manda que os órgãos de segurança priorizem esses instrumentos, desde que isso não coloque em risco a integridade física ou psíquica dos policiais, obedecendo aos princípios de legalidade, necessidade, razoabilidade e proporcionalidade.',
+'Parágrafo único do art. 2º: não é legítimo o uso de arma de fogo (I) contra pessoa em fuga que esteja desarmada ou que não represente risco imediato de morte ou lesão aos agentes ou a terceiros; e (II) contra veículo que desrespeite bloqueio policial em via pública, exceto quando o ato represente risco de morte ou lesão.',
+'Instrumentos de menor potencial ofensivo são os projetados especificamente para, com baixa probabilidade de causar mortes ou lesões permanentes, conter, debilitar ou incapacitar temporariamente pessoas (ex.: espargidor de pimenta, arma de choque, munição de impacto controlado). Sempre que o uso resultar em ferimento, deve-se garantir assistência e socorro médico e comunicar a família ou pessoa indicada.',
+'Atualização: o Decreto 12.341, de 23/12/2024, regulamentou a Lei 13.060 e fixou princípios gerais do uso da força, como legalidade, precaução, necessidade, proporcionalidade e razoabilidade. A Lei Orgânica das PMs (14.751/23) também prevê como diretriz o uso racional da força, com uso progressivo dos meios.'],
+k:['Priorizar menor potencial ofensivo, sem pôr o policial em risco','Proibido atirar em fugitivo desarmado que não oferece risco','Proibido atirar em veículo que fura bloqueio, salvo risco','Ferido: socorro médico e comunicação à família'],
+p:'A lei não proíbe a arma de fogo: ela é legítima quando há risco imediato de morte ou lesão. A FGV coloca alternativas com proibição absoluta.',
+fc:[['Pode atirar em pessoa em fuga desarmada sem risco?','Não (art. 2º, parágrafo único, I).'],['O que é instrumento de menor potencial ofensivo?','O feito para conter ou incapacitar temporariamente, com baixa chance de morte ou lesão permanente.'],['Qual decreto regulamentou a Lei 13.060?','Decreto 12.341/2024.']],
+q:[{q:'De acordo com a Lei 13.060/14, NÃO é legítimo o uso de arma de fogo:',o:['em legítima defesa própria contra agressão armada.','contra pessoa em fuga que esteja desarmada ou que não represente risco imediato de morte ou lesão aos agentes ou a terceiros.','para proteger a vida de um refém.','em qualquer situação de confronto armado.','por policiais em serviço, em hipótese alguma.'],a:1,c:'Parágrafo único do art. 2º, I.'},
+{q:'Segundo a Lei 13.060/14, quando o uso de instrumento de menor potencial ofensivo causar ferimento:',o:['o policial deve registrar só no fim do turno.','devem ser garantidos assistência e socorro médico e comunicação à família ou pessoa indicada.','a vítima deve procurar atendimento por conta própria.','o instrumento deve ser destruído.','o policial é automaticamente afastado.'],a:1,c:'É dever garantir socorro e comunicar a família ou pessoa indicada pelo ferido.'}]},
+
+{t:'Prevenção à tortura: Lei 12.847/13',
+r:['A Lei 12.847/13 institui o Sistema Nacional de Prevenção e Combate à Tortura (SNPCT), cria o Comitê Nacional de Prevenção e Combate à Tortura (CNPCT) e o Mecanismo Nacional de Prevenção e Combate à Tortura (MNPCT). Ela concretiza no Brasil o Protocolo Facultativo à Convenção da ONU contra a Tortura.',
+'O SNPCT tem como objetivo fortalecer a prevenção e o combate à tortura por meio da articulação entre órgãos públicos e sociedade civil.',
+'O Comitê Nacional (CNPCT) reúne representantes do Poder Executivo e da sociedade civil e acompanha, avalia e propõe políticas sobre o tema. O Mecanismo Nacional (MNPCT) é formado por 11 peritos independentes, que podem fazer visitas periódicas e regulares, sem aviso prévio, a locais de privação de liberdade (presídios, delegacias, unidades socioeducativas, hospitais psiquiátricos, instituições de longa permanência).',
+'Pessoas privadas de liberdade, para a lei, são aquelas obrigadas a permanecer em local público ou privado do qual não podem sair por vontade própria, por ordem de autoridade judicial, administrativa ou policial.'],
+k:['Cria SNPCT, CNPCT e MNPCT','MNPCT: 11 peritos independentes','Visitas a locais de privação de liberdade, inclusive sem aviso','Base: Protocolo Facultativo da ONU contra a Tortura'],
+p:'Não confunda o Comitê (CNPCT, que acompanha e propõe políticas) com o Mecanismo (MNPCT, que faz as visitas de inspeção com peritos).',
+fc:[['Quem faz as visitas de inspeção pela Lei 12.847?','O Mecanismo Nacional (MNPCT), com seus peritos.'],['Quantos peritos tem o MNPCT?','11.'],['O que a lei entende por privação de liberdade?','Permanência obrigatória em local de onde a pessoa não pode sair por vontade própria, por ordem de autoridade.']],
+q:[{q:'Na Lei 12.847/13, o órgão composto por peritos independentes que realiza visitas a locais de privação de liberdade é o:',o:['Conselho Nacional de Justiça','Mecanismo Nacional de Prevenção e Combate à Tortura','Comitê Nacional de Prevenção e Combate à Tortura','Ministério Público Federal','Tribunal Penal Internacional'],a:1,c:'O MNPCT é formado por peritos que inspecionam locais de privação de liberdade.'},
+{q:'Para a Lei 12.847/13, é exemplo de local de privação de liberdade:',o:['uma praça pública','uma unidade de internação socioeducativa','um shopping center','uma escola em horário de aula','uma igreja'],a:1,c:'Unidades socioeducativas, presídios, delegacias e hospitais psiquiátricos estão entre esses locais.'}]},
+
+{t:'Lei de Migração (Lei 13.445/17)',
+r:['A Lei de Migração trata dos direitos e deveres do migrante e do visitante. Entre seus princípios estão a universalidade e a interdependência dos direitos humanos, o repúdio à xenofobia e ao racismo, a não criminalização da migração, a acolhida humanitária e a igualdade de tratamento.',
+'Ninguém será privado de liberdade por razões migratórias, exceto nos casos previstos na lei. Ao migrante são garantidos, em igualdade com os nacionais, direitos como acesso a serviços públicos de saúde, educação e justiça.',
+'Medidas de retirada compulsória: repatriação (devolução de quem foi impedido de entrar, ainda na fronteira ou aeroporto); deportação (retirada de quem está em situação migratória irregular); expulsão (retirada de quem cometeu crime grave, como genocídio, crime contra a humanidade, de guerra ou de agressão, ou crime comum doloso com pena de prisão, conforme a gravidade).',
+'Não se expulsa quem tem filho brasileiro sob sua guarda ou dependência, cônjuge ou companheiro brasileiro, quem entrou no Brasil até os 12 anos e mora aqui desde então, ou a pessoa com mais de 70 anos que reside no país há mais de 10 anos.',
+'Extradição: o brasileiro nato nunca é extraditado. O naturalizado só em caso de crime comum praticado antes da naturalização ou de envolvimento comprovado em tráfico de drogas (CF, art. 5º, LI).'],
+k:['Migração não é crime','Repatriação (na fronteira), deportação (irregular), expulsão (crime)','Brasileiro nato nunca é extraditado','Impedimentos à expulsão: filho ou cônjuge brasileiro, chegou até 12 anos, +70 anos e +10 anos aqui'],
+p:'Deportação é por situação irregular; expulsão é por crime. A FGV inverte os conceitos.',
+fc:[['Retirada de quem está irregular no país?','Deportação.'],['Retirada de quem cometeu crime grave?','Expulsão.'],['Brasileiro nato pode ser extraditado?','Nunca.']],
+q:[{q:'O estrangeiro que permanece no Brasil com o visto vencido, sem ter cometido crime, está sujeito a:',o:['extradição','expulsão','deportação','banimento','prisão por crime migratório'],a:2,c:'Situação migratória irregular leva à deportação. A migração não é crime.'},
+{q:'Segundo a CF, o brasileiro naturalizado pode ser extraditado:',o:['em nenhuma hipótese.','por qualquer crime, a qualquer tempo.','por crime comum praticado antes da naturalização ou por comprovado envolvimento com tráfico de drogas.','apenas por crime político.','somente com autorização do Congresso.'],a:2,c:'Art. 5º, LI. O nato nunca; crime político ou de opinião nunca gera extradição.'}]},
+
+{t:'Estatuto de Roma e TPI (Decreto 4.388/02)',
+r:['O Decreto 4.388/02 promulgou no Brasil o Estatuto de Roma, que criou o Tribunal Penal Internacional (TPI), com sede em Haia, na Holanda. A CF diz que o Brasil se submete à jurisdição do TPI a cuja criação aderiu (art. 5º, § 4º).',
+'O TPI é permanente e complementar: só atua quando o país não quer ou não consegue julgar o crime (princípio da complementaridade). Julga pessoas físicas, não Estados, e apenas maiores de 18 anos na data do crime.',
+'Crimes da competência do TPI: genocídio, crimes contra a humanidade, crimes de guerra e crime de agressão. Esses crimes são imprescritíveis.',
+'A qualidade oficial é irrelevante: chefes de Estado e autoridades não têm imunidade perante o TPI. As penas são prisão de até 30 anos ou, se justificado pela extrema gravidade, prisão perpétua, além de multa e perda de bens.'],
+k:['TPI: permanente, em Haia, complementar','Julga pessoas maiores de 18 anos, não Estados','4 crimes: genocídio, contra a humanidade, de guerra, agressão','Crimes imprescritíveis; cargo oficial não dá imunidade'],
+p:'O TPI não substitui a Justiça brasileira: é complementar. E julga indivíduos, nunca países.',
+fc:[['Onde fica o TPI?','Em Haia, na Holanda.'],['O TPI julga Estados?','Não, julga pessoas físicas maiores de 18 anos.'],['Os crimes do TPI prescrevem?','Não, são imprescritíveis.']],
+q:[{q:'Sobre o Tribunal Penal Internacional, é correto afirmar que:',o:['julga Estados que violam tratados.','atua de forma complementar às jurisdições nacionais.','julga menores de 18 anos.','é um tribunal temporário criado para cada conflito.','não pode julgar chefes de Estado.'],a:1,c:'Princípio da complementaridade. O TPI julga indivíduos maiores de 18 anos, inclusive autoridades.'},
+{q:'NÃO é crime de competência do TPI:',o:['genocídio','crime contra a humanidade','crime de guerra','tráfico internacional de drogas','crime de agressão'],a:3,c:'São quatro crimes: genocídio, contra a humanidade, de guerra e agressão.'}]},
+
+{t:'Direitos humanos na atividade policial',
+r:['O policial é o primeiro garantidor dos direitos humanos na rua. A Lei 14.751/23 coloca o respeito aos direitos humanos entre os princípios básicos das PMs, ao lado de hierarquia, disciplina e legalidade.',
+'Algemas (Súmula Vinculante 11 do STF): só são lícitas em caso de resistência, de fundado receio de fuga ou de perigo à integridade física própria ou alheia, por parte do preso ou de terceiros. A excepcionalidade deve ser justificada por escrito, sob pena de responsabilidade disciplinar, civil e penal do agente e de nulidade da prisão.',
+'Busca pessoal (CPP, art. 244): independe de mandado quando houver prisão ou fundada suspeita de que a pessoa esteja com arma proibida ou objetos ou papéis que constituam corpo de delito. A suspeita precisa ser concreta, baseada em elementos objetivos, e não em aparência, cor ou classe social.',
+'Grupos vulneráveis com proteção especial: crianças e adolescentes (ECA), pessoas idosas (Estatuto da Pessoa Idosa, Lei 10.741/03, que passou a ter esse nome em 2022), pessoas com deficiência (Lei 13.146/15) e mulheres em situação de violência (Lei Maria da Penha).'],
+k:['Algema: resistência, fuga ou perigo, justificada por escrito','Busca pessoal sem mandado: prisão ou fundada suspeita','Respeito aos DH é princípio das PMs (Lei 14.751)','Estatuto do Idoso agora se chama Estatuto da Pessoa Idosa'],
+p:'O uso de algemas sem justificativa escrita pode tornar a prisão nula e responsabilizar o policial (SV 11).',
+fc:[['Quando é lícito algemar?','Resistência, fundado receio de fuga ou perigo à integridade física, justificado por escrito.'],['Busca pessoal precisa de mandado?','Não, se houver prisão ou fundada suspeita (art. 244 do CPP).'],['Qual súmula trata das algemas?','Súmula Vinculante 11 do STF.']],
+q:[{q:'Segundo a Súmula Vinculante 11, o uso de algemas é lícito:',o:['em toda prisão em flagrante.','somente por ordem judicial.','em caso de resistência, fundado receio de fuga ou perigo à integridade física, com justificativa escrita.','apenas para presos condenados.','sempre que o preso for homem.'],a:2,c:'A excepcionalidade deve ser justificada por escrito.'},
+{q:'A busca pessoal sem mandado é permitida, segundo o CPP, quando:',o:['o policial desconfiar da aparência da pessoa.','houver prisão ou fundada suspeita de que a pessoa porta arma proibida ou objetos de crime.','a pessoa estiver em local de grande movimento.','o comandante autorizar verbalmente.','a pessoa não portar documento.'],a:1,c:'Art. 244 do CPP. A suspeita deve ser fundada em elementos concretos.'}]}
+]});
+
+</script>
+<script>
+(window.CURSO = window.CURSO || []).push({
+id:'adm', nome:'Direito Administrativo e Legislação PMERJ', curto:'Adm. + Legislação', cor:'#7c3aed',
+aulas:[
+{t:'Princípios da Administração Pública',
+r:['O art. 37 da CF traz os princípios expressos, lembrados pela sigla LIMPE: Legalidade (o administrador só pode fazer o que a lei permite, ao contrário do particular, que pode fazer tudo o que a lei não proíbe), Impessoalidade (atuar para o interesse público, sem favorecer ou perseguir ninguém, e sem promoção pessoal), Moralidade (agir com ética, boa-fé e honestidade), Publicidade (dar transparência aos atos, salvo sigilo previsto em lei) e Eficiência (fazer bem, com rapidez e menor custo).',
+'Princípios implícitos muito cobrados: supremacia do interesse público sobre o privado; indisponibilidade do interesse público (o administrador não é dono da coisa pública); razoabilidade e proporcionalidade (meios adequados e na medida certa); autotutela (a Administração anula seus atos ilegais e revoga os inconvenientes, Súmula 473 do STF); continuidade do serviço público; segurança jurídica.',
+'Publicidade: o § 1º do art. 37 proíbe nomes, símbolos ou imagens que caracterizem promoção pessoal de autoridades na publicidade oficial, que deve ter caráter educativo, informativo ou de orientação social.',
+'Nepotismo (Súmula Vinculante 13): é proibido nomear cônjuge, companheiro ou parente até o 3º grau da autoridade nomeante ou de servidor com cargo de direção, chefia ou assessoramento, para cargo em comissão ou função de confiança. A violação ofende moralidade e impessoalidade.'],
+k:['LIMPE: legalidade, impessoalidade, moralidade, publicidade, eficiência','Administrador só faz o que a lei permite','Autotutela: anula o ilegal, revoga o inconveniente','Promoção pessoal na propaganda fere a impessoalidade'],
+p:'Eficiência foi incluída pela EC 19/1998, não estava no texto original. E "hierarquia" não é princípio do art. 37.',
+fc:[['O que diz o princípio da legalidade para o administrador?','Ele só pode fazer o que a lei permite ou determina.'],['O que é autotutela?','Poder de a Administração anular atos ilegais e revogar atos inconvenientes (Súmula 473).'],['Qual princípio veda a promoção pessoal na propaganda oficial?','Impessoalidade.']],
+q:[{q:'NÃO é princípio expresso no art. 37 da Constituição Federal:',o:['Legalidade','Moralidade','Publicidade','Hierarquia','Eficiência'],a:3,c:'LIMPE. Hierarquia é poder administrativo e princípio das instituições militares, não do art. 37.'},
+{q:'A proibição de constar nomes, símbolos ou imagens que caracterizem promoção pessoal de autoridades na publicidade oficial decorre principalmente do princípio da:',o:['eficiência','impessoalidade','continuidade','autotutela','hierarquia'],a:1,c:'Art. 37, § 1º.'},
+{q:'O princípio segundo o qual a Administração pode anular seus próprios atos ilegais, sem precisar recorrer ao Judiciário, é o da:',o:['autotutela','publicidade','tutela','especialidade','continuidade'],a:0,c:'Súmula 473 do STF. "Tutela" é o controle sobre entidades da administração indireta.'}]},
+
+{t:'Poderes administrativos e poder de polícia',
+r:['Poder hierárquico: organiza a estrutura interna, permitindo dar ordens, fiscalizar, delegar, avocar (chamar para si) e rever atos de subordinados. Poder disciplinar: apurar infrações e aplicar penalidades a servidores e a quem tem vínculo especial com a Administração. Poder regulamentar: editar decretos e regulamentos para a fiel execução da lei (CF, art. 84, IV), sem criar direitos ou obrigações novas.',
+'Poder de polícia: atividade da Administração que limita ou condiciona o exercício de direitos individuais em favor do interesse coletivo (definição do art. 78 do Código Tributário Nacional). Exemplos: fiscalização de trânsito, vigilância sanitária, interdição de estabelecimento.',
+'Atributos do poder de polícia (DAC): Discricionariedade (escolha de quando e como agir, nos limites da lei), Autoexecutoriedade (executar sem ordem judicial prévia) e Coercibilidade (impor à força, se necessário). Ciclo de polícia: ordem, consentimento (licença, autorização), fiscalização e sanção.',
+'Polícia administrativa x polícia judiciária: a administrativa atua sobre bens, direitos e atividades, de forma preventiva (a PM no policiamento ostensivo). A judiciária atua sobre pessoas, apurando crimes já ocorridos (Polícia Civil e PF).',
+'Abuso de poder tem duas formas: excesso de poder (agir além da competência) e desvio de finalidade (agir dentro da competência, mas com objetivo diferente do previsto em lei).'],
+k:['Hierárquico: ordenar, fiscalizar, delegar, avocar, rever','Poder de polícia: DAC (discricionariedade, autoexecutoriedade, coercibilidade)','PM ostensiva = polícia administrativa preventiva','Abuso: excesso de poder ou desvio de finalidade'],
+p:'Poder disciplinar não alcança particulares comuns, só quem tem vínculo especial (servidor, contratado). Multar um particular é poder de polícia.',
+fc:[['Atributos do poder de polícia?','Discricionariedade, autoexecutoriedade e coercibilidade (DAC).'],['O que é desvio de finalidade?','Agir dentro da competência, mas visando fim diferente do previsto em lei.'],['Avocar é próprio de qual poder?','Poder hierárquico.']],
+q:[{q:'NÃO é atributo do poder de polícia:',o:['discricionariedade','autoexecutoriedade','coercibilidade','imprescritibilidade','todos os anteriores são atributos'],a:3,c:'Os atributos clássicos são DAC.'},
+{q:'Um comandante transfere um subordinado de unidade para puni-lo por desavença pessoal, usando uma competência que de fato possui. Houve:',o:['excesso de poder','desvio de finalidade','exercício regular do poder hierárquico','poder regulamentar','autotutela'],a:1,c:'A competência existia, mas o fim foi pessoal: desvio de finalidade.'},
+{q:'A interdição de um bar que funciona sem alvará, feita pela própria Administração sem ordem judicial, é exemplo de:',o:['poder disciplinar','poder de polícia com autoexecutoriedade','poder regulamentar','poder hierárquico','polícia judiciária'],a:1,c:'Limitação de atividade privada em favor da coletividade, executada diretamente.'}]},
+
+{t:'Atos administrativos',
+r:['Ato administrativo é a manifestação de vontade da Administração, sob regime de direito público, que produz efeitos jurídicos.',
+'Elementos ou requisitos (COFIFOMOB): COmpetência (quem pode praticar), FInalidade (sempre o interesse público), FOrma (como deve ser exteriorizado), MOtivo (a situação de fato e de direito que leva ao ato) e OBjeto (o efeito do ato). Competência, finalidade e forma são sempre vinculados; motivo e objeto podem ser discricionários e formam o chamado mérito administrativo.',
+'Atributos (PATI): Presunção de legitimidade e veracidade, Autoexecutoriedade, Tipicidade e Imperatividade (impor obrigações independentemente da concordância do particular).',
+'Extinção: anulação ocorre por ilegalidade, pode ser feita pela Administração ou pelo Judiciário e retroage (efeito ex tunc). Revogação ocorre por conveniência e oportunidade, só pela própria Administração, e não retroage (ex nunc). Atos vinculados não podem ser revogados.',
+'Teoria dos motivos determinantes: se o administrador declara um motivo, fica vinculado a ele. Se o motivo for falso, o ato é nulo, mesmo que a lei não exigisse motivação.'],
+k:['COFIFOMOB: competência, finalidade, forma, motivo, objeto','Mérito = motivo + objeto (atos discricionários)','Anulação: ilegalidade, retroage, Administração ou Judiciário','Revogação: conveniência, não retroage, só Administração'],
+p:'O Judiciário não revoga atos da Administração (só anula). Revogar é juízo de mérito, exclusivo de quem praticou o ato.',
+fc:[['Quem pode revogar ato administrativo?','Só a própria Administração.'],['Anulação tem efeito retroativo?','Sim, ex tunc.'],['O que é teoria dos motivos determinantes?','O motivo declarado vincula o ato; motivo falso torna o ato nulo.']],
+q:[{q:'São elementos (requisitos) do ato administrativo:',o:['competência, finalidade, forma, motivo e objeto.','legalidade, moralidade, forma, motivo e objeto.','competência, conveniência, oportunidade, forma e objeto.','finalidade, hierarquia, disciplina, forma e motivo.','presunção, imperatividade, forma, motivo e objeto.'],a:0,c:'COFIFOMOB. Presunção e imperatividade são atributos.'},
+{q:'A revogação do ato administrativo:',o:['pode ser feita pelo Judiciário a qualquer tempo.','ocorre por ilegalidade e retroage.','ocorre por conveniência e oportunidade e não retroage.','atinge também os atos vinculados.','depende sempre de lei específica.'],a:2,c:'Revogação: mérito, efeito ex nunc, só pela Administração.'}]},
+
+{t:'Organização administrativa e agentes públicos',
+r:['Administração direta é formada pelos entes políticos (União, Estados, DF e Municípios) e seus órgãos, que não têm personalidade jurídica própria. Administração indireta é formada por entidades com personalidade jurídica: autarquias, fundações públicas, empresas públicas e sociedades de economia mista.',
+'A Polícia Militar do RJ é um órgão da administração direta do Estado: não tem personalidade jurídica própria, age em nome do Estado do Rio de Janeiro.',
+'Descentralização é a distribuição de atividade para outra pessoa jurídica (criar uma autarquia, por exemplo). Desconcentração é a distribuição interna, entre órgãos da mesma pessoa (criar um novo batalhão). Na descentralização há controle finalístico (tutela), não hierarquia.',
+'Responsabilidade civil do Estado (CF, art. 37, § 6º): as pessoas jurídicas de direito público e as de direito privado prestadoras de serviço público respondem pelos danos que seus agentes, nessa qualidade, causarem a terceiros. A responsabilidade é objetiva (não precisa provar culpa), pela teoria do risco administrativo. O Estado pode cobrar do agente (ação de regresso) se houve dolo ou culpa. Pelo STF, a vítima deve processar o Estado, e não o agente diretamente.',
+'Excludentes ou atenuantes: culpa exclusiva da vítima, caso fortuito ou força maior e fato exclusivo de terceiro. Culpa concorrente da vítima reduz a indenização.'],
+k:['PMERJ: órgão da administração direta','Descentralização = nova pessoa; desconcentração = novo órgão','Responsabilidade do Estado: objetiva (risco administrativo)','Regresso contra o agente só com dolo ou culpa'],
+p:'A responsabilidade do Estado é objetiva, mas a do agente perante o Estado é subjetiva (exige dolo ou culpa).',
+fc:[['Criar um novo batalhão é descentralização ou desconcentração?','Desconcentração (novo órgão na mesma pessoa).'],['Qual teoria rege a responsabilidade do Estado?','Risco administrativo (responsabilidade objetiva).'],['Quando o Estado cobra do servidor?','Ação de regresso, se houve dolo ou culpa.']],
+q:[{q:'Uma viatura da PM, em serviço, bate em um carro particular. Sobre a responsabilidade do Estado:',o:['depende de provar a culpa do policial.','é objetiva, cabendo ação de regresso contra o policial se ele agiu com dolo ou culpa.','é exclusiva do policial que dirigia.','não existe, pois a viatura estava em serviço.','depende de condenação criminal do motorista.'],a:1,c:'CF, art. 37, § 6º: responsabilidade objetiva do Estado e regresso contra o agente culpado.'},
+{q:'São entidades da administração indireta:',o:['ministérios e secretarias','autarquias e empresas públicas','batalhões e delegacias','câmaras municipais','tribunais de justiça'],a:1,c:'Indireta: autarquias, fundações, empresas públicas e sociedades de economia mista.'}]},
+
+{t:'Segurança pública na Constituição (arts. 42, 125 e 144)',
+r:['Art. 144: a segurança pública é dever do Estado, direito e responsabilidade de todos, exercida para a preservação da ordem pública e da incolumidade das pessoas e do patrimônio. Órgãos: Polícia Federal, Polícia Rodoviária Federal, Polícia Ferroviária Federal, polícias civis, polícias militares e corpos de bombeiros militares, e polícias penais federal, estaduais e distrital (incluídas pela EC 104/2019).',
+'Atribuições: às polícias civis cabem as funções de polícia judiciária e a apuração de infrações penais, exceto as militares (§ 4º). Às polícias militares cabem a polícia ostensiva e a preservação da ordem pública; aos bombeiros, além das atribuições legais, a defesa civil (§ 5º).',
+'§ 6º: polícias militares e corpos de bombeiros militares são forças auxiliares e reserva do Exército e se subordinam, junto com as polícias civis e penais, aos Governadores. Os Municípios podem constituir guardas municipais para proteger seus bens, serviços e instalações (§ 8º).',
+'Art. 42: os membros das PMs e dos bombeiros, instituições organizadas com base na hierarquia e disciplina, são militares dos Estados, do DF e dos Territórios.',
+'Art. 125, § 4º: a Justiça Militar estadual julga os militares dos Estados nos crimes militares definidos em lei e as ações contra atos disciplinares militares, ressalvada a competência do júri quando a vítima for civil (crimes dolosos contra a vida).'],
+k:['PM: polícia ostensiva e preservação da ordem pública','Polícia Civil: polícia judiciária e apuração (exceto militares)','PM: força auxiliar e reserva do Exército, subordinada ao Governador','Militar que mata civil dolosamente: júri, não Justiça Militar'],
+p:'Polícia judiciária comum é da Polícia Civil. A PM faz polícia judiciária militar (apura crimes militares de seus integrantes), segundo a Lei 14.751.',
+fc:[['O que cabe à PM pelo art. 144?','Polícia ostensiva e preservação da ordem pública.'],['A quem a PM se subordina?','Ao Governador do Estado.'],['Quem julga PM por homicídio doloso de civil?','O Tribunal do Júri.']],
+q:[{q:'Pelo art. 144 da Constituição, cabe às polícias militares:',o:['a polícia judiciária e a apuração de infrações penais.','a polícia ostensiva e a preservação da ordem pública.','o patrulhamento das rodovias federais.','a defesa civil exclusivamente.','o controle de fronteiras.'],a:1,c:'Art. 144, § 5º.'},
+{q:'Segundo o art. 42 da Constituição, as polícias militares são instituições organizadas com base:',o:['na hierarquia e na disciplina.','na autonomia e na eletividade.','na legalidade e na eficiência.','na descentralização e na antiguidade.','no mérito e na publicidade.'],a:0,c:'Art. 42.'},
+{q:'As polícias militares, segundo o art. 144, § 6º, da Constituição, são forças auxiliares e reserva:',o:['da Polícia Federal.','do Exército.','da Marinha.','da Guarda Municipal.','da Polícia Civil.'],a:1,c:'E subordinam-se aos Governadores.'},
+{q:'Segundo o caput do art. 144 da Constituição, a segurança pública é:',o:['dever exclusivo das polícias militares.','dever do Estado, direito e responsabilidade de todos.','atividade privada fiscalizada pelo Estado.','responsabilidade exclusiva da União.','dever dos municípios.'],a:1,c:'Exercida para a preservação da ordem pública e da incolumidade das pessoas e do patrimônio.'}]},
+
+{t:'Lei Orgânica Nacional das PMs (Lei 14.751/23)',
+r:['ATUALIZAÇÃO IMPORTANTE: a Lei 14.751, de 12/12/2023, é a Lei Orgânica Nacional das Polícias Militares e dos Corpos de Bombeiros Militares. Ela revogou a maior parte do Decreto-Lei 667/69, que o edital de 2023 ainda citava. O próximo edital deve cobrar a Lei 14.751.',
+'Natureza (art. 2º): as PMs e os CBMs são instituições militares permanentes, exclusivas e típicas de Estado, forças auxiliares e reserva do Exército, organizadas com base na hierarquia e na disciplina e comandadas por oficial da ativa do último posto. Às PMs cabem a proteção dos direitos fundamentais, a preservação da ordem pública, a polícia ostensiva e a polícia judiciária militar. Integram o Sistema Único de Segurança Pública (Susp). Subordinam-se aos governadores.',
+'Princípios básicos (art. 3º): hierarquia; disciplina; respeito aos direitos humanos; legalidade; impessoalidade; publicidade, com transparência e prestação de contas; moralidade; eficiência; efetividade; razoabilidade e proporcionalidade; universalidade do serviço; participação e interação comunitária.',
+'Diretrizes (art. 4º) incluem atendimento permanente à sociedade, integração com a comunidade, caráter técnico-científico, capacitação continuada e uso racional da força, com uso progressivo dos meios. Competências (art. 5º) incluem polícia ostensiva, preservação da ordem pública, polícia judiciária militar, polícia de trânsito e rodoviária e ambiental (nos termos legais), inteligência e polícia comunitária.',
+'Ingresso: concurso público, ser brasileiro, estar quite com obrigações militares e eleitorais, aprovação em exames de aptidão física, psicológica, de saúde e toxicológico, e idoneidade moral. A lei prevê exigência de nível superior para ingresso, a ser implantada no prazo de 6 anos. Garante estabilidade após 3 anos de efetivo serviço. Proíbe divulgar imagem de pessoa sob custódia sem autorização judicial.',
+'Hierarquia de postos e graduações: oficiais superiores (coronel, tenente-coronel, major), intermediário (capitão), subalternos (1º e 2º tenente); praças especiais (aspirante a oficial, cadete, aluno-oficial); praças (do subtenente ao aluno-soldado: subtenente, sargentos, cabo, soldado).'],
+k:['Lei 14.751/23 revogou a maior parte do DL 667/69','Instituições militares, permanentes, típicas de Estado','Princípios incluem hierarquia, disciplina e respeito aos DH','Uso racional da força com uso progressivo dos meios'],
+p:'Questões antigas citam o DL 667/69 como lei que organiza as PMs. Hoje a norma geral é a Lei 14.751/23; do DL 667 restaram poucos artigos.',
+fc:[['Qual lei é a Lei Orgânica Nacional das PMs?','Lei 14.751/2023.'],['O que a Lei 14.751 revogou?','A maior parte do Decreto-Lei 667/69.'],['Após quanto tempo o militar estadual tem estabilidade pela Lei 14.751?','3 anos de efetivo serviço.']],
+q:[{q:'A Lei 14.751/2023 instituiu:',o:['o Estatuto dos Policiais Militares do RJ.','a Lei Orgânica Nacional das Polícias Militares e dos Corpos de Bombeiros Militares.','o Código Penal Militar.','a Lei de Abuso de Autoridade.','o Sistema Único de Segurança Pública.'],a:1,c:'E revogou a maior parte do DL 667/69.'},
+{q:'Segundo a Lei 14.751/23, NÃO é princípio básico das polícias militares:',o:['hierarquia','disciplina','respeito aos direitos humanos','participação e interação comunitária','sigilo absoluto de todos os atos'],a:4,c:'A lei prevê publicidade com transparência e prestação de contas, não sigilo absoluto.'},
+{q:'Pela Lei 14.751/23, NÃO cabe às polícias militares:',o:['polícia ostensiva','preservação da ordem pública','polícia judiciária militar','apuração de infrações penais comuns como polícia judiciária','polícia comunitária'],a:3,c:'A polícia judiciária comum é da Polícia Civil (CF, art. 144, § 4º). A PM faz a judiciária militar.'}]},
+
+{t:'Estatuto dos PMs do RJ (Lei 443/81): hierarquia e disciplina',
+r:['A Lei estadual 443/81 é o Estatuto dos Policiais Militares do Estado do Rio de Janeiro. Ela regula a situação, as obrigações, os deveres, os direitos e as prerrogativas dos policiais militares. Siga sempre a redação da lei seca no site da Alerj, porque a FGV copia o texto.',
+'Hierarquia e disciplina são a base institucional da corporação, e a autoridade e a responsabilidade crescem com o grau hierárquico. Hierarquia é a ordenação da autoridade em níveis diferentes, por postos ou graduações. Dentro de um mesmo posto ou graduação, a ordenação se faz pela antiguidade. O respeito à hierarquia se manifesta no espírito de acatamento à sequência de autoridade.',
+'Disciplina é a rigorosa observância e o acatamento integral das leis, regulamentos, normas e disposições que fundamentam o organismo policial militar, traduzindo-se no perfeito cumprimento do dever por todos e por cada um.',
+'Posto é o grau hierárquico do oficial (de 2º tenente a coronel). Graduação é o grau hierárquico da praça (de soldado a subtenente). Círculos hierárquicos são âmbitos de convivência entre militares da mesma categoria (oficiais superiores, intermediários, subalternos; subtenentes e sargentos; cabos e soldados).',
+'O soldado ingressa como aluno no Curso de Formação de Soldados (CFSd) e, ao concluir, passa a soldado. A remuneração é regida pela Lei estadual 279/79 (soldo mais gratificações), alterada pela Lei 9.537/21, que também trata do sistema de proteção social dos militares do Estado.'],
+k:['Lei 443/81 = Estatuto dos PMs do RJ','Hierarquia: por postos e graduações; empate = antiguidade','Posto = oficial; graduação = praça','Lei 279/79 = remuneração (alterada pela 9.537/21)'],
+p:'Posto é de oficial, graduação é de praça. "Graduação de capitão" e "posto de cabo" são erros clássicos.',
+fc:[['Posto ou graduação: sargento?','Graduação (praça).'],['Critério de desempate dentro do mesmo posto?','Antiguidade.'],['Qual lei trata da remuneração da PMERJ?','Lei estadual 279/79, alterada pela 9.537/21.']],
+q:[{q:'No meio policial militar, o grau hierárquico das praças denomina-se:',o:['posto','graduação','círculo','patente de oficial','classe'],a:1,c:'Posto é do oficial; graduação, da praça.'},
+{q:'Entre dois soldados, a precedência hierárquica é definida pela:',o:['idade','antiguidade','altura','nota do TAF','escolha do comandante'],a:1,c:'No mesmo posto ou graduação, vale a antiguidade.'}]},
+
+{t:'Estatuto dos PMs do RJ: deveres, direitos e situações',
+r:['O policial militar assume compromisso com a corporação e com a sociedade. Valores e deveres típicos do Estatuto incluem o patriotismo e o civismo, a dedicação integral ao serviço, a probidade e a lealdade, a disciplina e o respeito à hierarquia, o rigoroso cumprimento das obrigações e ordens e o tratamento do subordinado com dignidade e urbanidade.',
+'Ética policial militar: amar a verdade e a responsabilidade, exercer as funções com integridade e equilíbrio, respeitar a dignidade da pessoa humana, cumprir as leis, ser justo e imparcial, zelar pelo preparo próprio e conduzir-se de modo exemplar também na vida privada.',
+'Violação das obrigações pode configurar crime militar (previsto no Código Penal Militar) ou transgressão disciplinar (prevista no regulamento disciplinar), conforme a gravidade. A apuração de transgressão exige contraditório e ampla defesa, como a Lei 14.751 reforça.',
+'Situações do militar: na ativa, na reserva remunerada ou reformado. A exclusão do serviço ativo pode ocorrer, entre outros motivos, por transferência para a reserva, reforma, demissão, perda do posto ou da patente, licenciamento, exclusão a bem da disciplina, deserção, falecimento ou extravio.',
+'Legislação estadual complementar listada no edital: Constituição do Estado do RJ (arts. 91 a 93), Lei 279/79 (remuneração), Lei 9.537/21 (proteção social e alterações na remuneração) e Lei 3.527/01. Leia os artigos citados direto no site da Alerj, com atenção a números, prazos e listas.'],
+k:['Deveres: dedicação, probidade, disciplina, hierarquia','Violação: crime militar ou transgressão disciplinar','Situações: ativa, reserva remunerada, reforma','Leis estaduais do edital: leia na fonte (Alerj)'],
+p:'Transgressão disciplinar não é crime: é infração administrativa. O mesmo fato, porém, pode gerar as duas responsabilidades de forma independente.',
+fc:[['Transgressão disciplinar é crime?','Não, é infração administrativa; o mesmo fato pode também ser crime.'],['Quais as situações do militar quanto ao serviço?','Ativa, reserva remunerada ou reformado.'],['Onde ler as leis estaduais da PMERJ?','No site da Alerj (seção de legislação).']],
+q:[{q:'A violação de obrigação policial militar de natureza leve, prevista em regulamento disciplinar e não descrita como crime, configura:',o:['crime militar','contravenção penal','transgressão disciplinar','crime comum','ato de improbidade, necessariamente'],a:2,c:'Transgressão é infração administrativa, apurada com contraditório e ampla defesa.'},
+{q:'O militar que passa à inatividade remunerada, podendo ser convocado, encontra-se na situação de:',o:['reforma','reserva remunerada','licenciamento','deserção','extravio'],a:1,c:'A reserva remunerada é inatividade com possibilidade de convocação; a reforma é a inatividade definitiva.'}]},
+
+{t:'Licitações e contratos (Lei 14.133/21)',
+r:['Licitação é o procedimento para escolher a proposta mais vantajosa para a Administração, garantindo igualdade entre os interessados. A Lei 14.133/21 é a nova lei de licitações e substituiu a Lei 8.666/93.',
+'Modalidades: pregão (bens e serviços comuns, critério menor preço ou maior desconto), concorrência (bens e serviços especiais e obras e serviços de engenharia), concurso (trabalho técnico, científico ou artístico, com prêmio), leilão (alienação de bens, critério maior lance) e diálogo competitivo (soluções inovadoras, desenvolvidas em diálogo com licitantes). Tomada de preços e convite foram extintos.',
+'Critérios de julgamento: menor preço, maior desconto, melhor técnica ou conteúdo artístico, técnica e preço, maior lance e maior retorno econômico.',
+'Contratação direta: dispensa (a competição é possível, mas a lei permite não licitar, como em pequenos valores ou emergência) e inexigibilidade (a competição é inviável, como fornecedor exclusivo, artista consagrado ou serviço técnico de notória especialização).',
+'Princípios da lei incluem legalidade, impessoalidade, moralidade, publicidade, eficiência, interesse público, probidade, igualdade, planejamento, transparência, eficácia, segregação de funções, motivação, vinculação ao edital, julgamento objetivo, segurança jurídica, razoabilidade, competitividade, proporcionalidade, celeridade, economicidade e desenvolvimento nacional sustentável.'],
+k:['5 modalidades: pregão, concorrência, concurso, leilão, diálogo competitivo','Convite e tomada de preços foram extintos','Dispensa: dá para competir, mas a lei libera','Inexigibilidade: competição inviável'],
+p:'Dispensa x inexigibilidade é a pegadinha mais cobrada: na inexigibilidade, não há como competir (fornecedor exclusivo).',
+fc:[['Quais as modalidades da Lei 14.133?','Pregão, concorrência, concurso, leilão e diálogo competitivo.'],['Fornecedor exclusivo: dispensa ou inexigibilidade?','Inexigibilidade.'],['Qual modalidade serve para vender bens?','Leilão.']],
+q:[{q:'NÃO é modalidade de licitação na Lei 14.133/21:',o:['pregão','concorrência','leilão','convite','diálogo competitivo'],a:3,c:'Convite e tomada de preços foram extintos.'},
+{q:'A contratação de um artista consagrado pela crítica para um evento público é hipótese de:',o:['dispensa de licitação','inexigibilidade de licitação','pregão obrigatório','leilão','concurso'],a:1,c:'Competição inviável: inexigibilidade.'}]},
+
+{t:'Controle e improbidade administrativa',
+r:['Controle da Administração pode ser interno (feito pela própria Administração, como a autotutela e as corregedorias) ou externo (feito por outro Poder): o Legislativo controla com auxílio do Tribunal de Contas, e o Judiciário controla a legalidade dos atos, sem entrar no mérito.',
+'O controle judicial verifica legalidade, razoabilidade e proporcionalidade, mas não substitui a escolha legítima do administrador sobre conveniência e oportunidade.',
+'Improbidade administrativa (Lei 8.429/92, alterada pela Lei 14.230/21): atos que causam enriquecimento ilícito, lesão ao erário ou violam os princípios da Administração. Após a reforma de 2021, só há improbidade com dolo, ou seja, com vontade livre e consciente de alcançar o resultado ilícito. Não existe mais improbidade culposa.',
+'Sanções da improbidade, conforme o caso: perda dos bens acrescidos ilicitamente, ressarcimento, perda da função pública, suspensão dos direitos políticos, multa civil e proibição de contratar com o poder público. A CF, art. 37, § 4º, prevê essas consequências "sem prejuízo da ação penal cabível".'],
+k:['Interno: autotutela e corregedoria; externo: Legislativo (com TCE) e Judiciário','Judiciário controla legalidade, não mérito','Improbidade exige dolo (Lei 14.230/21)','Improbidade não impede a ação penal'],
+p:'Após a Lei 14.230/21, a FGV cobra que não há improbidade por culpa. Alternativa com "negligência configura improbidade" está errada.',
+fc:[['O Judiciário pode rever o mérito do ato?','Não, só a legalidade (incluindo razoabilidade e proporcionalidade).'],['Existe improbidade culposa hoje?','Não. Desde a Lei 14.230/21, exige dolo.'],['Quem auxilia o Legislativo no controle externo?','O Tribunal de Contas.']],
+q:[{q:'Após a Lei 14.230/21, para configurar ato de improbidade administrativa é necessário:',o:['apenas culpa leve.','dolo do agente.','somente prejuízo ao erário, independentemente da intenção.','condenação criminal prévia.','que o agente seja eleito.'],a:1,c:'A reforma extinguiu a improbidade culposa.'},
+{q:'O controle exercido pelo Tribunal de Contas sobre os gastos da PM é exemplo de controle:',o:['interno','externo','hierárquico','disciplinar','de mérito pelo Judiciário'],a:1,c:'O Tribunal de Contas auxilia o Legislativo no controle externo.'}]}
+]});
+
+</script>
+<script>
+(window.CURSO = window.CURSO || []).push({
+id:'pen', nome:'Direito Penal e Processual Penal', curto:'Penal + Proc. Penal', cor:'#dc2626',
+aulas:[
+{t:'Princípios e aplicação da lei penal',
+r:['Legalidade e anterioridade (CF, art. 5º, XXXIX, e CP, art. 1º): não há crime sem lei anterior que o defina, nem pena sem prévia cominação legal. Só lei em sentido estrito cria crime; medida provisória não cria.',
+'Lei penal no tempo: a lei mais grave não retroage. A lei mais benéfica retroage sempre, mesmo após condenação definitiva. Abolitio criminis (lei que deixa de considerar o fato crime) faz cessar a execução e os efeitos penais da condenação, mas não os civis (art. 2º). Leis excepcionais ou temporárias continuam valendo para fatos ocorridos durante sua vigência (ultra-atividade, art. 3º).',
+'Tempo do crime (art. 4º): teoria da atividade, ou seja, considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o momento do resultado. Lugar do crime (art. 6º): teoria da ubiquidade, ou seja, tanto onde ocorreu a ação quanto onde se produziu o resultado. Macete LUTA: Lugar = Ubiquidade; Tempo = Atividade.',
+'Territorialidade (art. 5º): aplica-se a lei brasileira ao crime cometido no território nacional, incluindo embarcações e aeronaves públicas brasileiras onde estiverem e as privadas em alto-mar ou espaço aéreo correspondente. Extraterritorialidade (art. 7º): casos em que a lei brasileira alcança crimes cometidos no exterior.',
+'Outros princípios: intervenção mínima (direito penal como último recurso), insignificância (lesão ínfima ao bem jurídico pode afastar o crime), individualização da pena e pessoalidade (a pena não passa da pessoa do condenado).'],
+k:['Não há crime sem lei anterior','Lei benéfica retroage; mais grave não','LUTA: Lugar = Ubiquidade; Tempo = Atividade','Abolitio criminis apaga efeitos penais, não civis'],
+p:'Abolitio criminis não apaga a obrigação de indenizar a vítima (efeito civil). E a lei benéfica retroage mesmo depois do trânsito em julgado.',
+fc:[['Teoria do tempo do crime?','Atividade: momento da ação ou omissão.'],['Teoria do lugar do crime?','Ubiquidade: ação ou resultado.'],['Medida provisória pode criar crime?','Não.']],
+q:[{q:'Uma lei nova deixa de considerar crime determinada conduta. Quem já foi condenado definitivamente por ela:',o:['continua cumprindo a pena.','tem cessada a execução e os efeitos penais da condenação.','perde também a obrigação de indenizar a vítima.','só é beneficiado se pedir revisão em até 30 dias.','não é atingido, pois houve trânsito em julgado.'],a:1,c:'Abolitio criminis (art. 2º do CP). Os efeitos civis permanecem.'},
+{q:'Em relação ao lugar do crime, o Código Penal adota a teoria:',o:['da atividade','do resultado','da ubiquidade','da territorialidade absoluta','da nacionalidade'],a:2,c:'LUTA: Lugar = Ubiquidade.'}]},
+
+{t:'Teoria do crime: fato típico, dolo, culpa e tentativa',
+r:['Pelo conceito analítico mais adotado, crime é fato típico, ilícito e culpável. Fato típico tem conduta, resultado, nexo causal e tipicidade (o fato se encaixa no modelo da lei).',
+'Dolo (art. 18, I): direto, quando o agente quer o resultado; eventual, quando assume o risco de produzi-lo. Culpa (art. 18, II): o agente dá causa ao resultado por imprudência (agir sem cautela), negligência (deixar de agir com cautela) ou imperícia (falta de aptidão técnica). Na culpa consciente, o agente prevê o resultado mas acredita sinceramente que não acontecerá; no dolo eventual, ele não se importa.',
+'Fases do crime (iter criminis): cogitação, preparação, execução e consumação. Em regra, cogitação e preparação não são puníveis.',
+'Tentativa (art. 14, II): iniciada a execução, o crime não se consuma por circunstâncias alheias à vontade do agente. A pena é a do crime consumado reduzida de 1 a 2/3.',
+'Desistência voluntária e arrependimento eficaz (art. 15): o agente desiste de prosseguir ou impede o resultado; responde só pelos atos já praticados. Arrependimento posterior (art. 16): em crime sem violência ou grave ameaça, reparado o dano ou restituída a coisa até o recebimento da denúncia, por ato voluntário, a pena é reduzida de 1 a 2/3. Crime impossível (art. 17): ineficácia absoluta do meio ou impropriedade absoluta do objeto; não se pune nem a tentativa.'],
+k:['Crime = fato típico + ilícito + culpável','Dolo eventual: assume o risco','Culpa: imprudência, negligência, imperícia','Tentativa: reduz de 1 a 2/3'],
+p:'Na tentativa o agente QUER, mas não consegue. Na desistência voluntária, ele PODE, mas não quer mais. Macete de Frank: "posso, mas não quero" = desistência; "quero, mas não posso" = tentativa.',
+fc:[['Diferença entre culpa consciente e dolo eventual?','Na culpa consciente o agente acredita que o resultado não ocorrerá; no dolo eventual, assume o risco.'],['Pena da tentativa?','A do crime consumado, reduzida de 1 a 2/3.'],['O que é crime impossível?','Meio absolutamente ineficaz ou objeto absolutamente impróprio: não há punição.']],
+q:[{q:'Ladrão começa a arrombar uma casa, mas desiste por conta própria e vai embora antes de entrar. Trata-se de:',o:['tentativa de furto','desistência voluntária','arrependimento posterior','crime impossível','furto consumado'],a:1,c:'Ele podia prosseguir e não quis: desistência voluntária. Responde só pelos atos praticados (dano, por exemplo).'},
+{q:'Motorista dirige em altíssima velocidade numa calçada cheia, pensando "se alguém morrer, tanto faz". Se atropelar e matar, haverá:',o:['culpa consciente','culpa inconsciente','dolo eventual','caso fortuito','crime impossível'],a:2,c:'Ele assumiu o risco de produzir o resultado: dolo eventual.'}]},
+
+{t:'Excludentes de ilicitude e de culpabilidade',
+r:['Art. 23: não há crime quando o agente pratica o fato em estado de necessidade, em legítima defesa, em estrito cumprimento de dever legal ou no exercício regular de direito. Em qualquer delas, o excesso doloso ou culposo é punido.',
+'Estado de necessidade (art. 24): salvar de perigo atual, que não provocou por sua vontade nem podia evitar de outro modo, direito próprio ou alheio, cujo sacrifício não era razoável exigir. Não pode alegá-lo quem tem o dever legal de enfrentar o perigo (como policiais e bombeiros, nas situações próprias do serviço).',
+'Legítima defesa (art. 25): repelir injusta agressão, atual ou iminente, a direito seu ou de outrem, usando moderadamente dos meios necessários. Parágrafo único (incluído pelo Pacote Anticrime): também está em legítima defesa o agente de segurança pública que repele agressão ou risco de agressão a vítima mantida refém durante a prática de crimes.',
+'Estrito cumprimento do dever legal: o agente atua dentro do que a lei manda (ex.: policial que prende em flagrante e usa a força necessária). Exercício regular de direito: atuar como a lei permite (ex.: lutas esportivas dentro das regras).',
+'Excludentes de culpabilidade: inimputabilidade (menor de 18 anos, art. 27; doença mental que retira totalmente a capacidade de entender, art. 26), coação moral irresistível e obediência a ordem não manifestamente ilegal de superior hierárquico (art. 22: só o autor da coação ou da ordem é punido), e erro de proibição inevitável. Embriaguez voluntária ou culposa não exclui a imputabilidade (art. 28).'],
+k:['4 excludentes de ilicitude do art. 23','Legítima defesa: agressão injusta, atual ou iminente, meios moderados','Coação moral irresistível: exclui a culpabilidade','Ordem manifestamente ilegal: subordinado também responde'],
+p:'Obediência hierárquica só isenta o subordinado se a ordem NÃO for manifestamente ilegal. Ordem para torturar é manifestamente ilegal: o subordinado responde.',
+fc:[['Quais as 4 excludentes de ilicitude?','Estado de necessidade, legítima defesa, estrito cumprimento do dever legal e exercício regular de direito.'],['Coação moral irresistível exclui o quê?','A culpabilidade.'],['Embriaguez voluntária isenta de pena?','Não.']],
+q:[{q:'Segundo o art. 23 do Código Penal, NÃO exclui a ilicitude:',o:['estado de necessidade','legítima defesa','estrito cumprimento de dever legal','exercício regular de direito','coação moral irresistível'],a:4,c:'Coação moral irresistível exclui a culpabilidade (art. 22).'},
+{q:'Pelo art. 25 do Código Penal, age em legítima defesa quem, usando moderadamente dos meios necessários, repele:',o:['qualquer agressão, mesmo passada.','injusta agressão, atual ou iminente, a direito seu ou de outrem.','agressão futura e incerta.','agressão justa praticada por policial.','somente agressão contra a própria vida.'],a:1,c:'Requisitos do art. 25.'},
+{q:'Um soldado cumpre ordem de seu superior para agredir um preso algemado. Sobre a responsabilidade do soldado:',o:['está isento, pois obedeceu a ordem superior.','responde também, porque a ordem era manifestamente ilegal.','só o superior responde, sempre.','age em estrito cumprimento do dever legal.','age em legítima defesa de terceiro.'],a:1,c:'O art. 22 só isenta quem cumpre ordem não manifestamente ilegal.'}]},
+
+{t:'Crimes contra a pessoa',
+r:['Homicídio (art. 121): matar alguém. Pode ser simples, privilegiado (motivo de relevante valor social ou moral, ou sob domínio de violenta emoção logo após injusta provocação da vítima: redução de pena), qualificado (motivo torpe ou fútil, meio cruel ou de perigo comum, recurso que dificulte a defesa da vítima, para assegurar outro crime, contra agentes de segurança pública e seus familiares em razão da função, entre outros) ou culposo.',
+'Feminicídio (art. 121-A, Lei 14.994/24): matar mulher por razões da condição do sexo feminino deixou de ser qualificadora do homicídio e virou crime autônomo, com pena de reclusão de 20 a 40 anos. Há razões de gênero quando o crime envolve violência doméstica e familiar ou menosprezo ou discriminação à condição de mulher. Continua hediondo.',
+'Lesão corporal (art. 129): leve, grave (incapacidade para ocupações habituais por mais de 30 dias, perigo de vida, debilidade permanente, aceleração de parto), gravíssima (incapacidade permanente para o trabalho, enfermidade incurável, perda ou inutilização de membro, sentido ou função, deformidade permanente, aborto) e seguida de morte. A lesão no contexto de violência doméstica tem pena própria, aumentada pela Lei 14.994/24.',
+'Omissão de socorro (art. 135): deixar de prestar assistência, quando possível fazê-lo sem risco pessoal, ou não pedir socorro da autoridade pública.',
+'Crimes contra a honra: calúnia (imputar falsamente fato definido como crime), difamação (imputar fato ofensivo à reputação) e injúria (ofender a dignidade ou o decoro, atribuindo qualidade negativa). Atenção: a injúria racial passou a ser crime de racismo na Lei 7.716/89 (Lei 14.532/23), portanto imprescritível e inafiançável.'],
+k:['Feminicídio: crime autônomo (art. 121-A), 20 a 40 anos, hediondo','Lesão grave: mais de 30 dias de incapacidade','Calúnia = fato criminoso falso; difamação = fato desonroso; injúria = xingamento','Injúria racial agora é racismo'],
+p:'Chamar alguém de "ladrão" é injúria (qualidade). Dizer "ele roubou o carro do vizinho ontem", sabendo ser falso, é calúnia (fato criminoso).',
+fc:[['Em que artigo está o feminicídio hoje?','Art. 121-A do CP (Lei 14.994/24).'],['Diferença entre calúnia e injúria?','Calúnia imputa falsamente fato criminoso; injúria ofende com qualidade negativa.'],['Injúria racial hoje é tratada como?','Racismo (Lei 7.716/89), após a Lei 14.532/23.']],
+q:[{q:'Com a Lei 14.994/24, o feminicídio passou a ser:',o:['qualificadora do homicídio, com pena de 12 a 30 anos.','crime autônomo, com pena de reclusão de 20 a 40 anos.','contravenção penal.','crime de menor potencial ofensivo.','crime de ação penal privada.'],a:1,c:'Art. 121-A do CP. Antes era qualificadora do art. 121.'},
+{q:'Dizer publicamente, sabendo ser mentira, que um vizinho "furtou a bicicleta da escola ontem" configura, em tese:',o:['injúria','difamação','calúnia','ameaça','denunciação caluniosa'],a:2,c:'Imputar falsamente fato definido como crime (furto) é calúnia.'},
+{q:'A lesão corporal que deixa a vítima incapacitada para as ocupações habituais por mais de 30 dias é classificada como:',o:['leve','grave','gravíssima','seguida de morte','culposa'],a:1,c:'Art. 129, § 1º, I.'}]},
+
+{t:'Crimes contra o patrimônio',
+r:['Furto (art. 155): subtrair, para si ou para outrem, coisa alheia móvel, sem violência ou grave ameaça. Qualificado se houver rompimento de obstáculo, abuso de confiança, fraude, escalada, destreza, chave falsa ou concurso de duas ou mais pessoas. Privilegiado: réu primário e coisa de pequeno valor.',
+'Roubo (art. 157): subtrair coisa alheia móvel mediante grave ameaça ou violência à pessoa, ou depois de reduzir por qualquer meio sua capacidade de resistência. Roubo impróprio: a violência vem logo depois da subtração, para garantir a posse da coisa ou a impunidade. Latrocínio é o roubo com resultado morte: é hediondo e julgado por juiz singular, não pelo júri (Súmula 603 do STF), porque é crime contra o patrimônio.',
+'Extorsão (art. 158): constranger alguém, com violência ou grave ameaça, a fazer, tolerar ou deixar de fazer algo, para obter vantagem econômica. O "sequestro relâmpago" (restringir a liberdade da vítima como condição para obter a vantagem) é forma qualificada. Extorsão mediante sequestro (art. 159) é hedionda. Receptação (art. 180): adquirir, receber, transportar ou ocultar coisa que sabe ser produto de crime. Estelionato (art. 171): obter vantagem ilícita induzindo ou mantendo alguém em erro, por meio de fraude.',
+'ATUALIZAÇÃO 2026: a Lei 15.397/2026 aumentou penas de furto, roubo, receptação e estelionato, elevou o aumento do furto durante o repouso noturno de 1/3 para 1/2, criou crime ligado à "conta laranja" e restabeleceu como regra a ação penal pública incondicionada no estelionato. Antes, a Lei 15.181/2025 já havia elevado penas de furto, roubo e receptação de fios e cabos de energia e telecomunicação. Confira os novos patamares de pena na lei seca do Código Penal.'],
+k:['Furto: sem violência; roubo: com violência ou grave ameaça','Latrocínio: hediondo, julgado por juiz singular','Repouso noturno no furto: aumento de 1/2 (Lei 15.397/26)','Estelionato: voltou a ser ação pública incondicionada (regra)'],
+p:'Latrocínio NÃO vai a júri, mesmo havendo morte dolosa: é crime contra o patrimônio (Súmula 603 do STF).',
+fc:[['Diferença entre furto e roubo?','No roubo há violência ou grave ameaça à pessoa.'],['Quem julga latrocínio?','Juiz singular (Súmula 603 do STF), não o júri.'],['Quanto aumenta o furto no repouso noturno após a Lei 15.397/26?','Metade (1/2); antes era 1/3.']],
+q:[{q:'A diferença principal entre furto e roubo é que, no roubo, a subtração ocorre:',o:['durante o repouso noturno.','mediante grave ameaça ou violência à pessoa.','de coisa pública.','com rompimento de obstáculo.','por mais de uma pessoa.'],a:1,c:'Art. 157. Repouso noturno, obstáculo e concurso de pessoas são circunstâncias do furto.'},
+{q:'É crime hediondo, segundo a Lei 8.072/90:',o:['furto simples','roubo seguido de morte (latrocínio)','lesão corporal leve','ameaça','dano'],a:1,c:'Latrocínio está no rol do art. 1º da Lei 8.072/90.'},
+{q:'Segundo a Lei 15.397/2026, a majorante do furto praticado durante o repouso noturno passou a ser de:',o:['1/6','1/4','1/3','1/2','2/3'],a:3,c:'Era de 1/3 e passou para 1/2.'}]},
+
+{t:'Inquérito policial e prisões',
+r:['Inquérito policial (IP): procedimento administrativo, presidido pelo delegado, para apurar materialidade e autoria do crime. Características: escrito, sigiloso (o advogado tem acesso ao que já foi documentado, Súmula Vinculante 14), inquisitivo, dispensável (o MP pode denunciar sem IP se tiver provas) e indisponível (a autoridade policial não pode mandar arquivar o inquérito, art. 17 do CPP). Prazo, em regra: 10 dias com o investigado preso e 30 dias solto (art. 10).',
+'Prisão em flagrante (art. 302): flagrante próprio (está cometendo ou acaba de cometer), impróprio (é perseguido logo após, em situação que faça presumir a autoria) e presumido ou ficto (é encontrado logo depois com instrumentos, armas, objetos ou papéis que façam presumir a autoria). Qualquer do povo PODE e as autoridades policiais e seus agentes DEVEM prender quem esteja em flagrante (art. 301).',
+'Flagrante preparado (a polícia induz a pessoa a cometer o crime) torna o crime impossível (Súmula 145 do STF). Flagrante esperado (a polícia só aguarda, sem induzir) é válido. Flagrante retardado ou diferido (ação controlada) depende de previsão legal.',
+'Após a prisão em flagrante: a prisão e o local são comunicados imediatamente ao juiz, ao MP e à família; em até 24 horas o auto vai ao juiz e o preso recebe a nota de culpa; e em até 24 horas deve ocorrer a audiência de custódia (art. 310), em que o juiz relaxa a prisão ilegal, converte em preventiva ou concede liberdade provisória.',
+'Prisão preventiva (art. 312): decretada pelo juiz, nunca de ofício (Pacote Anticrime), para garantia da ordem pública ou econômica, conveniência da instrução criminal ou aplicação da lei penal, com prova do crime, indício suficiente de autoria e perigo gerado pela liberdade. A Lei 15.272/2025 trouxe critérios mais objetivos para decretá-la. Prisão temporária (Lei 7.960/89): só durante a investigação, por 5 dias prorrogáveis por mais 5; nos hediondos, 30 mais 30.'],
+k:['IP: escrito, sigiloso, inquisitivo, dispensável, indisponível','Delegado não arquiva inquérito','Flagrante: próprio, impróprio, presumido','Preparado = crime impossível (Súmula 145)'],
+p:'"Qualquer do povo deverá prender" está errado: o povo PODE (facultativo); policiais DEVEM (obrigatório).',
+fc:[['Delegado pode arquivar inquérito?','Não (art. 17 do CPP).'],['O que é flagrante presumido?','Ser encontrado logo depois com objetos que façam presumir a autoria.'],['Prazo da temporária em crime hediondo?','30 dias, prorrogáveis por mais 30.']],
+q:[{q:'Segundo o art. 302 do CPP, NÃO está em flagrante delito quem:',o:['está cometendo a infração penal.','acaba de cometê-la.','é perseguido, logo após, em situação que faça presumir ser o autor.','é encontrado, logo depois, com instrumentos que façam presumir ser o autor.','é localizado em casa três dias depois do crime, sem nenhum objeto ligado a ele.'],a:4,c:'Sem nenhuma das situações do art. 302, não há flagrante.'},
+{q:'Segundo o art. 301 do CPP, diante de alguém em flagrante delito:',o:['só a autoridade policial pode prender.','qualquer do povo poderá e as autoridades policiais e seus agentes deverão prender.','qualquer do povo deverá prender, sob pena de crime.','os policiais poderão prender, se quiserem.','ninguém pode prender sem ordem judicial.'],a:1,c:'Flagrante facultativo para o povo e obrigatório para policiais.'},
+{q:'Policiais disfarçados insistem para que um homem lhes venda uma arma e o prendem no ato da entrega, sem que ele tivesse a intenção prévia. Pela Súmula 145 do STF:',o:['o flagrante é válido.','há crime impossível, pois o flagrante foi preparado.','trata-se de flagrante esperado.','é flagrante retardado.','o crime é consumado.'],a:1,c:'Flagrante preparado ou provocado: não há crime quando a preparação torna impossível a consumação.'}]},
+
+{t:'Abuso de autoridade (Lei 13.869/19)',
+r:['Sujeito ativo: qualquer agente público, servidor ou não, que exerça função pública, ainda que transitoriamente ou sem remuneração.',
+'Elemento subjetivo especial (art. 1º, § 1º): só há crime se o agente agir com a finalidade específica de prejudicar outra pessoa ou de beneficiar a si mesmo ou a terceiro, ou por mero capricho ou satisfação pessoal. A divergência na interpretação da lei ou na avaliação de fatos e provas, por si só, não configura abuso (§ 2º).',
+'A ação penal é pública incondicionada, admitida a ação privada subsidiária se o MP não agir no prazo. Os efeitos de perda do cargo e de inabilitação para função pública dependem de reincidência em crime de abuso de autoridade e não são automáticos: precisam ser declarados motivadamente na sentença.',
+'Condutas muito cobradas de quem trabalha na rua: deixar de comunicar a prisão em flagrante ao juiz no prazo legal; constranger o preso, com violência ou grave ameaça, a exibir-se à curiosidade pública ou a se submeter a situação vexatória; deixar de se identificar ou identificar-se falsamente ao preso; submeter o preso a interrogatório policial durante o repouso noturno, salvo flagrante ou consentimento; e invadir ou entrar em imóvel alheio de forma clandestina ou astuciosa, sem ordem judicial ou fora das condições legais, inclusive cumprir mandado de busca domiciliar depois das 21h ou antes das 5h.',
+'Lembre que a Lei 14.751/23 também proíbe divulgar imagem de pessoa sob custódia sem autorização judicial.'],
+k:['Exige finalidade específica (prejudicar, beneficiar, capricho)','Divergência de interpretação não é crime','Ação penal pública incondicionada','Mandado de busca: não cumprir após 21h nem antes de 5h'],
+p:'Perda do cargo pela Lei de Abuso NÃO é automática: exige reincidência no crime de abuso e declaração motivada na sentença.',
+fc:[['Que intenção a lei exige para haver abuso de autoridade?','Prejudicar alguém, beneficiar a si ou a terceiro, ou mero capricho ou satisfação pessoal.'],['Horário proibido para cumprir mandado de busca domiciliar?','Depois das 21h e antes das 5h.'],['Tipo de ação penal na Lei 13.869?','Pública incondicionada.']],
+q:[{q:'Segundo a Lei 13.869/19, a divergência na interpretação de lei ou na avaliação de fatos e provas:',o:['é sempre crime de abuso de autoridade.','não configura, por si só, abuso de autoridade.','é crime apenas se cometida por juiz.','gera perda automática do cargo.','é contravenção penal.'],a:1,c:'Art. 1º, § 2º: veda o chamado "crime de hermenêutica".'},
+{q:'Pela Lei 13.869/19, comete crime o agente que cumpre mandado de busca e apreensão domiciliar:',o:['às 10h.','às 15h.','às 22h.','às 6h.','às 20h.'],a:2,c:'É crime cumprir o mandado após as 21h ou antes das 5h.'}]},
+
+{t:'Lei de Drogas e Estatuto do Desarmamento',
+r:['Usuário (art. 28 da Lei 11.343/06): quem adquire, guarda, tem em depósito, transporta ou traz consigo droga para consumo pessoal está sujeito a advertência sobre os efeitos das drogas, prestação de serviços à comunidade e medida educativa de comparecimento a programa ou curso. Não há pena de prisão.',
+'Atualização (STF, RE 635.659, 2024): o porte de maconha para uso pessoal deixou de ter natureza penal e é tratado como ilícito administrativo. Presume-se usuário quem porta até 40 gramas de cannabis ou seis plantas fêmeas, presunção que pode ser afastada por outros elementos (balança, embalagens, anotações de venda). Para as demais drogas, o art. 28 continua penal.',
+'Tráfico (art. 33): importar, vender, ter em depósito, transportar, guardar ou fornecer droga, ainda que gratuitamente. É equiparado a hediondo. Tráfico privilegiado (§ 4º): agente primário, de bons antecedentes, que não se dedica a atividades criminosas nem integra organização criminosa tem a pena reduzida de 1/6 a 2/3 e, por isso, não é tratado como hediondo.',
+'Estatuto do Desarmamento (Lei 10.826/03): posse irregular (art. 12) é manter arma de uso permitido, sem registro, dentro de casa ou no local de trabalho de que seja titular ou responsável. Porte ilegal (art. 14) é levar arma de uso permitido fora desses locais sem autorização. Uso restrito ou proibido tem tipo próprio e mais grave (art. 16); posse ou porte de arma de uso proibido é hediondo. Disparo de arma de fogo em local habitado ou em via pública também é crime (art. 15).',
+'ATUALIZAÇÃO 2026: a Lei 15.358/2026 alterou a Lei de Drogas, o Estatuto do Desarmamento e outras leis penais, no contexto de combate a organizações criminosas ultraviolentas. Confira as penas atualizadas na lei seca.'],
+k:['Usuário (art. 28): sem pena de prisão','Maconha até 40 g ou 6 plantas fêmeas: presunção de usuário (STF)','Tráfico privilegiado: redução de 1/6 a 2/3 e não é hediondo','Posse = em casa ou trabalho; porte = fora'],
+p:'Arma sem registro dentro de casa é POSSE (art. 12); a mesma arma na cintura, na rua, é PORTE (art. 14), mais grave.',
+fc:[['Penas do art. 28 da Lei de Drogas?','Advertência, prestação de serviços e medida educativa.'],['Posse ou porte: arma sem registro guardada em casa?','Posse irregular (art. 12).'],['Tráfico privilegiado é hediondo?','Não.']],
+q:[{q:'Para quem adquire droga para consumo pessoal, o art. 28 da Lei 11.343/06 NÃO prevê:',o:['advertência sobre os efeitos das drogas','prestação de serviços à comunidade','medida educativa de comparecimento a programa ou curso','pena de prisão','todas as anteriores estão previstas'],a:3,c:'Não há pena de prisão para o usuário.'},
+{q:'Um homem é abordado na rua com um revólver de uso permitido, sem autorização para portá-lo. Em tese, ele comete:',o:['posse irregular de arma de fogo','porte ilegal de arma de fogo de uso permitido','disparo de arma de fogo','contravenção penal','fato atípico'],a:1,c:'Fora de casa ou do trabalho é porte (art. 14).'},
+{q:'Segundo o entendimento do STF de 2024, presume-se usuário, salvo prova em contrário, quem porta maconha em quantidade de até:',o:['10 gramas','25 gramas','40 gramas ou seis plantas fêmeas','100 gramas','1 quilo'],a:2,c:'RE 635.659: até 40 g ou seis plantas fêmeas, presunção relativa.'}]},
+
+{t:'Maria da Penha e ECA',
+r:['Lei Maria da Penha (Lei 11.340/06): violência doméstica e familiar contra a mulher é qualquer ação ou omissão baseada no gênero que lhe cause morte, lesão, sofrimento físico, sexual ou psicológico e dano moral ou patrimonial, no âmbito da unidade doméstica, da família ou de qualquer relação íntima de afeto, independentemente de coabitação e de orientação sexual.',
+'Formas de violência (art. 7º): física, psicológica, sexual, patrimonial e moral. Aos crimes de violência doméstica contra a mulher não se aplica a Lei 9.099/95, seja qual for a pena (art. 41), e é proibida pena de cesta básica ou de pagamento isolado de multa (art. 17). A lesão corporal nesse contexto é de ação pública incondicionada (Súmula 542 do STJ).',
+'Medidas protetivas de urgência: afastamento do lar, proibição de aproximação e de contato, suspensão do porte de arma, entre outras. Descumprir medida protetiva é crime (art. 24-A), com pena aumentada pela Lei 14.994/24. Em município que não é sede de comarca, o delegado ou, sem delegado disponível, o policial pode afastar o agressor do lar, comunicando o juiz em até 24 horas (art. 12-C).',
+'ECA (Lei 8.069/90): criança é a pessoa até 12 anos incompletos; adolescente, de 12 a 18 anos. Ato infracional é a conduta descrita como crime ou contravenção. A criança recebe medidas de proteção; o adolescente, medidas socioeducativas (advertência, reparação do dano, prestação de serviços, liberdade assistida, semiliberdade e internação, esta por no máximo 3 anos, com liberação compulsória aos 21).',
+'Apreensão de adolescente só em flagrante de ato infracional ou por ordem judicial, com comunicação imediata ao juiz e à família (art. 107). É proibido transportá-lo em compartimento fechado de viatura em condições que atentem contra sua dignidade (art. 178).'],
+k:['Maria da Penha: não se aplica a Lei 9.099','Descumprir medida protetiva é crime (art. 24-A)','Criança: até 12 incompletos; adolescente: 12 a 18','Internação: máximo 3 anos, liberação aos 21'],
+p:'Criança que comete ato infracional não recebe medida socioeducativa, só medida de proteção. A FGV troca os conceitos.',
+fc:[['Formas de violência da Maria da Penha?','Física, psicológica, sexual, patrimonial e moral.'],['Criança recebe medida socioeducativa?','Não, só medida de proteção.'],['Prazo máximo da internação no ECA?','3 anos, com liberação compulsória aos 21.']],
+q:[{q:'Aos crimes com violência doméstica e familiar contra a mulher, a Lei Maria da Penha determina que:',o:['se aplica a Lei 9.099/95 se a pena máxima for de até 2 anos.','não se aplica a Lei 9.099/95, independentemente da pena prevista.','a pena pode ser só de cesta básica.','cabe sempre transação penal.','a ação penal é sempre privada.'],a:1,c:'Art. 41 da Lei 11.340/06.'},
+{q:'Um menino de 11 anos pratica ato equivalente a furto. Segundo o ECA, ele está sujeito a:',o:['internação','semiliberdade','medidas de proteção','prisão temporária','liberdade assistida'],a:2,c:'Com 11 anos é criança: só medidas de proteção.'},
+{q:'NÃO é forma de violência doméstica prevista no art. 7º da Lei Maria da Penha:',o:['física','psicológica','patrimonial','moral','tributária'],a:4,c:'As cinco formas são física, psicológica, sexual, patrimonial e moral.'}]},
+
+{t:'Hediondos, Juizados e leis especiais (com novidades 2025–2026)',
+r:['Crimes hediondos (Lei 8.072/90) incluem, entre outros: homicídio qualificado e o praticado por grupo de extermínio, feminicídio, latrocínio, extorsão qualificada pela morte, extorsão mediante sequestro, estupro, estupro de vulnerável, epidemia com morte, falsificação de remédios, genocídio e posse ou porte de arma de uso proibido. Equiparados (CF): tortura, tráfico de drogas e terrorismo. São insuscetíveis de anistia, graça, indulto e fiança.',
+'Juizados Especiais Criminais (Lei 9.099/95): julgam infrações de menor potencial ofensivo, que são as contravenções e os crimes com pena máxima de até 2 anos. Em vez de auto de prisão em flagrante, lavra-se termo circunstanciado; se o autor se comprometer a comparecer ao juizado, não se impõe prisão em flagrante nem se exige fiança. Institutos: composição civil, transação penal e suspensão condicional do processo (crimes com pena mínima de até 1 ano).',
+'Estatuto da Pessoa Idosa (Lei 10.741/03, pessoa com 60 anos ou mais): prevê crimes como abandonar a pessoa idosa em hospitais e casas de saúde e expô-la a perigo. Estatuto da Pessoa com Deficiência (Lei 13.146/15): é crime praticar, induzir ou incitar discriminação em razão da deficiência. Código de Defesa do Consumidor (Lei 8.078/90): prevê crimes como omitir informações sobre a periculosidade de produtos.',
+'NOVIDADES 2025–2026 (atenção ao edital novo): Lei 15.134/2025 (proteção a autoridades do sistema de justiça); Lei 15.159/2025 (crimes em escolas, mais hipóteses de hediondos); Lei 15.272/2025 (prisão preventiva com critérios mais objetivos e mudanças na audiência de custódia); Lei 15.280/2025 (penas maiores em crimes sexuais contra vulneráveis); Lei 15.358/2026 (organizações criminosas ultraviolentas, alterando oito leis penais); e Lei 15.397/2026 (crimes patrimoniais).'],
+k:['Hediondos e equiparados: sem anistia, graça, indulto ou fiança','Menor potencial ofensivo: pena máxima até 2 anos + contravenções','Juizado: termo circunstanciado em vez de flagrante','Pessoa idosa: 60 anos ou mais'],
+p:'Hediondo admite liberdade provisória sem fiança. O que a lei proíbe é a FIANÇA, além de anistia, graça e indulto.',
+fc:[['O que é infração de menor potencial ofensivo?','Contravenções e crimes com pena máxima de até 2 anos.'],['Quais são os crimes equiparados a hediondos?','Tortura, tráfico de drogas e terrorismo (3T).'],['O que se lavra no Juizado em vez do auto de flagrante?','Termo circunstanciado.']],
+q:[{q:'Considera-se infração de menor potencial ofensivo, pela Lei 9.099/95, o crime com pena máxima não superior a:',o:['1 ano','2 anos','3 anos','4 anos','8 anos'],a:1,c:'Art. 61: contravenções e crimes com pena máxima de até 2 anos.'},
+{q:'Os crimes hediondos e equiparados são, segundo a Lei 8.072/90, insuscetíveis de:',o:['liberdade provisória em qualquer caso','anistia, graça, indulto e fiança','progressão de regime','recurso em liberdade, sempre','julgamento pelo júri'],a:1,c:'Art. 2º da Lei 8.072/90.'},
+{q:'No Juizado Especial Criminal, se o autor do fato assume o compromisso de comparecer ao juizado:',o:['é preso em flagrante normalmente.','não se impõe prisão em flagrante nem se exige fiança.','paga fiança obrigatória.','é encaminhado direto ao presídio.','recebe pena de multa imediata.'],a:1,c:'Art. 69, parágrafo único, da Lei 9.099/95.'}]}
+]});
+
+</script>
+<script>
+{
+if(!window.CURSO||window.CURSO.length<5){document.getElementById('view').innerHTML='<div class="card"><h2>Faltam arquivos do curso</h2><p>Parece que você abriu o <b>index.html</b> direto de dentro do zip. Clique com o botão direito no <b>rumo-pmerj.zip</b>, escolha <b>Extrair tudo</b> e abra o index.html da pasta extraída. Ou use o arquivo <b>Rumo-PMERJ.html</b>, que funciona sozinho.</p></div>';throw new Error('CURSO ausente')}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORD=['pt','mat','dh','adm','pen'];
+const C=(window.CURSO||[]).slice().sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
+const CM={};C.forEach(m=>CM[m.id]=m);
+const Q=[],FC=[],QM={};
+C.forEach(m=>m.aulas.forEach((a,i)=>{
+  a.q.forEach((q,j)=>{const x={...q,id:`${m.id}-${i}-${j}`,m:m.id,ai:i};Q.push(x);QM[x.id]=x});
+  a.fc.forEach((f,j)=>FC.push({id:`${m.id}-${i}-${j}`,m:m.id,ai:i,f:f[0],v:f[1]}));
+}));
+const TOTAL_AULAS=C.reduce((s,m)=>s+m.aulas.length,0);
+const L=['A','B','C','D','E'];
+const DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const SIMW=[4,6,8,10,11,12];
+
+/* ---------- estado ---------- */
+const K='pmerj-app-v2';
+let S={start:null,done:{},aulas:{},ans:{},erros:[],cards:{},taf:[],sexo:'m',sims:[],reds:[],draft:'',tema:0,streak:0,last:null};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r));else{const o=localStorage.getItem('pmerj-app-v1');if(o){const v=JSON.parse(o);['start','done','taf','sexo'].forEach(k=>{if(v[k]!=null)S[k]=v[k]})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hoje=()=>ds(new Date());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+if(!S.start){S.start=hoje();save()}
+function touch(){const t=hoje();if(S.last===t)return;S.streak=(S.last===addDays(-1))?(S.streak||0)+1:1;S.last=t;save()}
+function agora(){const st=parse(S.start),st0=new Date(st);st0.setDate(st.getDate()-((st.getDay()+6)%7));
+  const n=parse(hoje()),dias=Math.round((n-st0)/864e5);return{w:Math.max(0,Math.min(11,Math.floor(dias/7))),d:(n.getDay()+6)%7}}
+const aulaKey=(m,i)=>m+'-'+i;
+const aulasFeitas=m=>CM[m].aulas.filter((_,i)=>S.aulas[aulaKey(m,i)]).length;
+function stats(){let t=0,a=0;const pm={};ORD.forEach(m=>pm[m]={t:0,a:0});
+  for(const[id,v]of Object.entries(S.ans)){const q=QM[id];if(!q)continue;t+=v.t;a+=v.a;pm[q.m].t+=v.t;pm[q.m].a+=v.a}return{t,a,pm}}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function tarefa(w,d){
+  if(d<5){const m=ORD[d];if(w<10&&CM[m].aulas[w])return{tipo:'aula',m,i:w,titulo:CM[m].aulas[w].t,sub:CM[m].nome};
+    return{tipo:'rev',titulo:w===10?'Questões da matéria + prova FGV 2024':'Revisão do caderno de erros e lei seca',sub:CM[m].nome,m}}
+  if(d===5)return{tipo:'mix',titulo:'40 questões misturadas'+(w>=2?' + 1 redação':''),sub:'Treino geral'};
+  return{tipo:'dom',titulo:'Revisão com flashcards'+(SIMW.includes(w+1)?' + simulado':''),sub:'Revisão da semana'};
+}
+const ytLink=(t,m)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(t+' '+CM[m].curto+' aula concurso');
+
+/* ---------- ícones ---------- */
+const P={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',book:'M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z',q:'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',rev:'M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5',more:'M5 12h.01M12 12h.01M19 12h.01',sim:'M12 8v4l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',pen:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',run:'M13 4a2 2 0 1 0 4 0 2 2 0 0 0-4 0M5 21l4-6 3 2 2-5 4 3M9 9l3-2 3 3',link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',play:'M7 4l13 8-13 8z',pause:'M7 4h4v16H7zM14 4h4v16h-4z',stop:'M6 6h12v12H6z',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',save:'M5 3h11l3 3v15H5zM8 3v5h7M8 21v-7h8v7',yt:'M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM10 9l5 3-5 3z'};
+const I=(n,fill)=>`<svg viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const NAV=[['inicio','Início','home'],['curso','Curso','book'],['questoes','Questões','q'],['revisar','Revisar','rev'],['simulado','Simulados','sim'],['redacao','Redação','pen'],['plano','Plano de estudos','cal'],['taf','TAF','run'],['materiais','Materiais e vídeos','link'],['mais','Backup e ajustes','save']];
+$('#sideNav').innerHTML=NAV.map(([h,t,i])=>`<a href="#${h}" data-nav="${h}">${I(i)}${t}</a>`).join('');
+$('#botNav').innerHTML=[['inicio','Início','home'],['curso','Curso','book'],['questoes','Questões','q'],['revisar','Revisar','rev'],['mais','Mais','more']].map(([h,t,i])=>`<a href="#${h}" data-nav="${h}">${I(i)}${t}</a>`).join('');
+
+/* ---------- registro de respostas ---------- */
+function registra(id,ok,mode){const v=S.ans[id]||{t:0,a:0};v.t++;if(ok)v.a++;S.ans[id]=v;
+  if(!ok&&!S.erros.includes(id))S.erros.push(id);
+  if(ok&&mode==='err')S.erros=S.erros.filter(x=>x!==id);touch();save()}
+
+/* ---------- TTS (aula narrada) ---------- */
+const TT={on:false,paused:false,i:0,parts:[],rate:1,tok:0};
+function voice(){const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];return vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))}
+function ttsStop(){TT.on=false;TT.paused=false;TT.tok++;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));ttsUi()}
+function ttsNext(tok){
+  if(tok!==TT.tok||!TT.on)return;
+  if(TT.i>=TT.parts.length){ttsStop();return}
+  const p=TT.parts[TT.i];document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));
+  const el=p.id&&document.getElementById(p.id);if(el){el.classList.add('speaking');el.scrollIntoView({block:'center',behavior:'smooth'})}
+  const u=new SpeechSynthesisUtterance(p.t);u.lang='pt-BR';const v=voice();if(v)u.voice=v;u.rate=TT.rate;
+  u.onend=()=>{if(tok!==TT.tok)return;TT.i++;ttsNext(tok)};u.onerror=()=>{if(tok===TT.tok){TT.i++;ttsNext(tok)}};
+  speechSynthesis.speak(u);ttsUi();
+}
+function ttsUi(){const b=document.getElementById('ttsPlay');if(!b)return;
+  b.innerHTML=TT.on&&!TT.paused?I('pause',1)+'Pausar':I('play',1)+(TT.paused?'Continuar':'Ouvir aula');
+  const pr=document.getElementById('ttsProg');if(pr)pr.style.width=(TT.parts.length?Math.round(TT.i/TT.parts.length*100):0)+'%'}
+function ttsToggle(m,i){
+  if(!('speechSynthesis' in window)){const n=document.getElementById('ttsMsg');if(n)n.textContent='Seu navegador não tem leitura em voz alta. Use o Chrome ou o Edge.';return}
+  if(TT.on&&!TT.paused){speechSynthesis.pause();TT.paused=true;ttsUi();return}
+  if(TT.on&&TT.paused){speechSynthesis.resume();TT.paused=false;ttsUi();return}
+  const a=CM[m].aulas[i];
+  TT.parts=[{t:`${CM[m].nome}. Aula ${i+1}: ${a.t}.`},...a.r.map((t,k)=>({id:'p'+k,t})),{id:'keys',t:'Pontos-chave. '+a.k.join('. ')+'.'},{id:'trap',t:'Pegadinha da banca. '+a.p}];
+  TT.i=0;TT.on=true;TT.paused=false;TT.tok++;speechSynthesis.cancel();ttsNext(TT.tok);
+}
+
+/* ---------- quiz ---------- */
+let Z=null;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startQuiz(ids,mode,opt={}){if(!ids.length)return;if(Z&&Z.tm)clearInterval(Z.tm);
+  Z={ids,mode,i:0,resp:[],t0:Date.now(),lim:opt.lim||0,nome:opt.nome||'',back:opt.back||location.hash.slice(1)||'questoes'};
+  if(Z.lim)Z.tm=setInterval(tick,1000);rQuiz();window.scrollTo(0,0)}
+function tick(){if(!Z||!Z.lim)return;const r=Z.lim-Math.floor((Date.now()-Z.t0)/1000),e=document.getElementById('tempo');
+  if(e)e.textContent=r>0?`${Math.floor(r/3600)?Math.floor(r/3600)+'h':''}${String(Math.floor(r%3600/60)).padStart(2,'0')}:${String(r%60).padStart(2,'0')}`:'Tempo esgotado';if(r<=0)fimQuiz()}
+function rQuiz(){
+  const box=document.getElementById('quiz');if(!box||!Z)return;if(Z.i>=Z.ids.length)return fimQuiz();
+  const q=QM[Z.ids[Z.i]],m=CM[q.m];
+  box.innerHTML=`<div class="card qcard"><div class="row sp small mut" style="margin-bottom:10px"><span><span class="dot" style="--c:${m.cor}"></span> ${esc(m.curto)} · ${esc(m.aulas[q.ai].t)}</span><span>${Z.i+1} de ${Z.ids.length}${Z.lim?' · <span class="timer" id="tempo"></span>':''}</span></div>
+  <div class="bar" style="margin-bottom:16px"><i style="width:${pct(Z.i,Z.ids.length)}%"></i></div>
+  <div class="qtext">${esc(q.q)}</div>${q.o.map((o,k)=>`<button class="opt" data-act="ans" data-i="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join('')}
+  <div id="fb"></div><div class="row sp" style="margin-top:10px"><button class="btn ghost" data-act="quizEnd">Encerrar</button><span class="tiny mut">Atalho: teclas A a E</span></div></div>`;
+  tick();
+}
+function answer(k){if(!Z)return;const q=QM[Z.ids[Z.i]];if(Z.resp[Z.i]!==undefined)return;Z.resp[Z.i]=k;const ok=k===q.a;registra(q.id,ok,Z.mode);
+  const bs=document.querySelectorAll('#quiz .opt');
+  if(Z.lim){bs[k].classList.add('sel');setTimeout(()=>{if(!Z)return;Z.i++;rQuiz()},220);return}
+  bs[q.a].classList.add('cert');if(!ok)bs[k].classList.add('err');
+  $('#fb').innerHTML=`<div class="fb"><span class="${ok?'ok':'no'}">${ok?'Certo!':'Errado. Resposta: '+L[q.a]}</span> ${esc(q.c)}</div><button class="btn pri" data-act="next">${Z.i+1<Z.ids.length?'Próxima':'Ver resultado'} ${I('right')}</button> <a class="btn ghost" href="#aula-${q.m}-${q.ai}">Rever a aula</a>`;
+  const nb=document.querySelector('[data-act=next]');if(nb)nb.focus();
+}
+function fimQuiz(){
+  if(!Z)return;clearInterval(Z.tm);const box=document.getElementById('quiz');
+  let ac=0,feitas=0;const pm={};
+  Z.ids.forEach((id,i)=>{const q=QM[id];pm[q.m]=pm[q.m]||{t:0,a:0};pm[q.m].t++;if(Z.resp[i]!==undefined){feitas++;if(Z.resp[i]===q.a){ac++;pm[q.m].a++}}});
+  const tot=Z.ids.length,p=pct(ac,tot),zerou=Object.values(pm).some(v=>v.a===0),pts=Math.round(ac/tot*100);
+  if(Z.mode==='sim'){S.sims.unshift({d:hoje(),nome:Z.nome,ac,tot,min:Math.round((Date.now()-Z.t0)/60000)});S.sims=S.sims.slice(0,30);save()}
+  const erradas=Z.ids.map((id,i)=>({q:QM[id],r:Z.resp[i]})).filter(x=>x.r!==x.q.a);
+  const msg=Z.mode==='sim'?(pts>=60&&!zerou?`<p class="ok">Aprovado no critério do edital 2023: ${pts} de 100 pontos, sem zerar matéria.</p>`:`<p class="no">${zerou?'Você zerou ao menos uma matéria, o que elimina. ':''}${pts<60?`Faltaram ${60-pts} pontos para o corte de 60.`:''}</p>`):`<p class="${p>=60?'ok':'no'}">${p>=75?'Excelente, nível de boa classificação.':p>=60?'Acima de 60%. Continue para subir a margem.':'Abaixo de 60%. Os erros foram para o caderno de erros.'}</p>`;
+  box.innerHTML=`<div class="card"><div class="row sp"><h2 style="margin:0">${ac} de ${tot} acertos (${p}%)</h2>${Z.mode==='sim'?`<span class="pill">${pts} pontos</span>`:''}</div>${msg}
+  <div class="grid" style="gap:8px;margin:14px 0">${Object.entries(pm).map(([m,v])=>`<div class="row" style="gap:12px"><span style="width:9em" class="small">${esc(CM[m].curto)}</span><div class="bar" style="flex:1;--c:${CM[m].cor}"><i style="width:${pct(v.a,v.t)}%"></i></div><b class="small" style="width:3.5em;text-align:right">${v.a}/${v.t}</b></div>`).join('')}</div>
+  ${erradas.length&&Z.mode==='sim'?`<h3>Correção das que você errou</h3>${erradas.map(x=>`<div class="fb"><b>${esc(x.q.q)}</b><br>${x.r===undefined?'Em branco':'Você marcou '+L[x.r]}; certa: ${L[x.q.a]}) ${esc(x.q.o[x.q.a])}<br><span class="small mut">${esc(x.q.c)}</span></div>`).join('')}`:''}
+  <div class="row" style="margin-top:12px"><a class="btn pri" href="#${esc(Z.back)}" data-act="quizClose">Voltar</a>${S.erros.length?`<a class="btn" href="#revisar-erros">Caderno de erros (${S.erros.length})</a>`:''}</div></div>`;
+  Z=null;window.scrollTo(0,0);
+}
+
+/* ---------- views ---------- */
+const V={};
+V.inicio=()=>{
+  const n=agora(),t=tarefa(n.w,n.d),k=`w${n.w}d${n.d}`,s=stats(),feitas=Object.keys(S.aulas).length,due=dueCards().length;
+  const acao=t.tipo==='aula'?`<a class="btn pri" href="#aula-${t.m}-${t.i}">${I('play',1)}Começar a aula</a>`:t.tipo==='mix'?`<button class="btn pri" data-act="mix40">Fazer 40 questões</button><a class="btn" href="#redacao">Redação</a>`:t.tipo==='dom'?`<a class="btn pri" href="#revisar">Revisar cards</a>${SIMW.includes(n.w+1)?'<a class="btn" href="#simulado">Simulado</a>':''}`:`<a class="btn pri" href="#questoes">Ir para questões</a>`;
+  return`<div class="card hero"><div class="tiny mut">Semana ${n.w+1} de 12 · ${DIAS[n.d]}${S.streak?` · ${S.streak} dia${S.streak>1?'s':''} seguido${S.streak>1?'s':''}`:''}</div>
+  <h1 style="margin:6px 0 4px">${esc(t.titulo)}</h1><p class="mut" style="margin:0 0 16px">${esc(t.sub)} · missão de hoje</p>
+  <div class="row">${acao}<button class="btn" data-act="dayDone" data-k="${k}">${S.done[k]?'Feito hoje ✓':'Marcar dia como feito'}</button></div></div>
+  <div class="grid g4" style="margin-bottom:16px">
+  ${[[`${feitas}/${TOTAL_AULAS}`,'aulas concluídas'],[s.t?pct(s.a,s.t)+'%':'–','de acerto em '+s.t+' questões'],[due,'cards para revisar hoje'],[S.erros.length,'questões no caderno de erros']].map(([b,l])=>`<div class="card kpi" style="margin:0"><b>${b}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="grid g2"><div class="card"><h3>Progresso por matéria</h3>${C.map(m=>{const f=aulasFeitas(m.id),v=s.pm[m.id];return`<a href="#curso-${m.id}" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><div class="row sp small"><span><span class="dot" style="--c:${m.cor}"></span> <b>${esc(m.curto)}</b></span><span class="mut">${f}/${m.aulas.length} aulas · ${v.t?pct(v.a,v.t)+'% acerto':'sem questões'}</span></div><div class="bar" style="--c:${m.cor};margin-top:6px"><i style="width:${pct(f,m.aulas.length)}%"></i></div></a>`}).join('')}</div>
+  <div class="card update"><h3>Atualizado para o próximo edital</h3><p class="small mut">Mudanças posteriores ao edital de 2023 que já estão nas aulas:</p><ul class="small" style="padding-left:18px">
+  <li><a href="#aula-adm-5">Lei 14.751/23</a>: Lei Orgânica Nacional das PMs, que revogou a maior parte do DL 667/69.</li>
+  <li><a href="#aula-pen-3">Feminicídio</a> virou crime autônomo (art. 121-A, Lei 14.994/24).</li>
+  <li><a href="#aula-dh-5">Decreto 12.341/24</a>: princípios do uso da força.</li>
+  <li><a href="#aula-pen-7">STF 2024</a>: porte de maconha para uso pessoal (até 40 g).</li>
+  <li><a href="#aula-pen-4">Lei 15.397/26</a>: crimes patrimoniais e furto noturno.</li>
+  <li><a href="#aula-pen-9">Leis penais de 2025 e 2026</a>: resumo das principais.</li></ul></div></div>
+  <div class="card"><h3>O concurso (base: edital 2023, FGV)</h3><p class="small mut">O edital novo ainda não saiu (previsão de cerca de 2.000 vagas). Ajuste o plano quando ele for publicado.</p>
+  <table class="stack"><thead><tr><th>Item</th><th>Como foi</th></tr></thead><tbody>
+  <tr><td>Prova objetiva</td><td>50 questões de 5 alternativas, 4 horas, 10 por matéria, 2 pontos cada</td></tr>
+  <tr><td>Para passar</td><td>60 de 100 pontos, sem zerar nenhuma matéria</td></tr>
+  <tr><td>Redação</td><td>Dissertativa, 25 a 30 linhas, mínimo 50 de 100</td></tr>
+  <tr><td>Nota final</td><td>Objetiva × 0,8 + Redação × 0,2</td></tr>
+  <tr><td>Requisitos</td><td>Ensino médio, 18 a 32 anos, 1,65 m (H) ou 1,60 m (M), CNH exceto só A</td></tr>
+  <tr><td>Salário</td><td>R$ 2.956,41 no curso de formação; R$ 5.233,88 formado</td></tr></tbody></table></div>`;
+};
+V.curso=()=>`<h1>Curso completo</h1><p class="mut">${TOTAL_AULAS} aulas escritas para o edital da PMERJ, cada uma com narração, pontos-chave, pegadinhas da banca, flashcards e questões.</p>
+  <div class="grid g3">${C.map(m=>{const f=aulasFeitas(m.id),p=pct(f,m.aulas.length);return`<a class="card mtile" href="#curso-${m.id}" style="--c:${m.cor};margin:0"><div class="row sp"><div><h3 style="margin:0">${esc(m.nome)}</h3><p class="small mut" style="margin:4px 0 0">${m.aulas.length} aulas · ${m.aulas.reduce((s,a)=>s+a.q.length,0)} questões</p></div><div class="ring" style="--p:${p};--c:${m.cor}"><span>${p}%</span></div></div></a>`}).join('')}</div>`;
+V.materia=m=>{const M=CM[m];if(!M)return V.curso();return`<a class="back" href="#curso">${I('left')}Curso</a>
+  <div class="ahero" style="--c:${M.cor}"><div class="tiny">${aulasFeitas(m)} de ${M.aulas.length} aulas concluídas</div><h1 style="margin:4px 0 0">${esc(M.nome)}</h1>
+  <div class="player"><button class="btn pri" data-act="qMat" data-m="${m}">Treinar questões da matéria</button><a class="btn" href="${ytLink(M.nome,m)}" target="_blank" rel="noopener">${I('yt')}Vídeos grátis</a></div></div>
+  <div class="card list" style="padding:0;overflow:hidden">${M.aulas.map((a,i)=>`<a class="item" href="#aula-${m}-${i}"><span class="num${S.aulas[aulaKey(m,i)]?' ok':''}">${S.aulas[aulaKey(m,i)]?'✓':i+1}</span><span style="flex:1"><b>${esc(a.t)}</b><br><span class="tiny mut">${a.q.length} questões · ${a.fc.length} flashcards · ${Math.max(4,Math.round(a.r.join(' ').split(' ').length/130))} min de leitura</span></span>${I('right')}</a>`).join('')}</div>`};
+V.aula=(m,i)=>{const M=CM[m],a=M&&M.aulas[i];if(!a)return V.curso();const k=aulaKey(m,i);
+  return`<a class="back" href="#curso-${m}">${I('left')}${esc(M.curto)}</a>
+  <div class="ahero" style="--c:${M.cor}"><div class="tiny">${esc(M.nome)} · Aula ${i+1} de ${M.aulas.length}</div><h1 style="margin:4px 0 0">${esc(a.t)}</h1>
+  <div class="player"><button class="btn pri" id="ttsPlay" data-act="tts" data-m="${m}" data-i="${i}">${I('play',1)}Ouvir aula</button><button class="btn" data-act="ttsStop">${I('stop',1)}Parar</button>
+  <select id="ttsRate" aria-label="Velocidade"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select>
+  <a class="btn" href="${ytLink(a.t,m)}" target="_blank" rel="noopener">${I('yt')}Videoaulas grátis</a><div class="prog"><i id="ttsProg"></i></div><span class="tiny" id="ttsMsg"></span></div></div>
+  <div class="card lesson" style="--c:${M.cor}"><h3>Teoria</h3>${a.r.map((t,k)=>`<p id="p${k}">${esc(t)}</p>`).join('')}</div>
+  <div class="grid g2"><div class="card" id="keys"><h3>Pontos-chave</h3><ul class="keys">${a.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card trap" id="trap"><h3>Pegadinha da banca</h3><p style="margin:0">${esc(a.p)}</p></div></div>
+  <div class="card"><h3>Flashcards desta aula</h3><p class="small mut">Ao concluir a aula, eles entram na sua revisão espaçada.</p>${a.fc.map(f=>`<details style="padding:8px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:600">${esc(f[0])}</summary><p class="small" style="margin:6px 0 0">${esc(f[1])}</p></details>`).join('')}</div>
+  <div class="card"><h3>Pratique agora</h3>${a.q.map((q,j)=>{const id=`${m}-${i}-${j}`;return`<div style="margin-bottom:18px" data-aq="${id}"><div class="qtext">${j+1}. ${esc(q.q)}</div>${q.o.map((o,kk)=>`<button class="opt" data-act="aq" data-q="${id}" data-i="${kk}"><b>${L[kk]}</b><span>${esc(o)}</span></button>`).join('')}<div class="aqfb"></div></div>`}).join('')}</div>
+  <div class="row sp"><div class="row">${i>0?`<a class="btn" href="#aula-${m}-${i-1}">${I('left')}Anterior</a>`:''}${i+1<M.aulas.length?`<a class="btn" href="#aula-${m}-${i+1}">Próxima${I('right')}</a>`:''}</div>
+  <button class="btn ${S.aulas[k]?'':'pri'}" data-act="concluir" data-k="${k}">${S.aulas[k]?'Aula concluída ✓ (desmarcar)':'Concluir aula'}</button></div>`};
+V.questoes=()=>{const s=stats();return`<h1>Banco de questões</h1><p class="mut">${Q.length} questões no estilo FGV com comentário. Os erros vão automaticamente para o caderno de erros.</p>
+  <div id="quiz"><div class="card"><div class="grid g3">
+  <label class="f">Matéria<select id="fM"><option value="">Todas</option>${C.map(m=>`<option value="${m.id}">${esc(m.curto)}</option>`).join('')}</select></label>
+  <label class="f">Aula<select id="fA"><option value="">Todas</option></select></label>
+  <label class="f">Quais questões<select id="fT"><option value="all">Todas</option><option value="new">Só as que nunca fiz</option><option value="err">Só as que errei</option></select></label></div>
+  <div class="row" style="margin-top:14px"><label class="f" style="width:9em">Quantidade<select id="fN"><option>10</option><option selected>20</option><option value="999">Todas</option></select></label><button class="btn pri" data-act="qStart" style="align-self:end">Começar treino</button><span class="small mut" id="fInfo" style="align-self:end"></span></div></div>
+  <div class="card"><h3>Seu aproveitamento</h3>${C.map(m=>{const v=s.pm[m.id];return`<div class="row" style="gap:12px;margin:8px 0"><span style="width:10em" class="small"><span class="dot" style="--c:${m.cor}"></span> ${esc(m.curto)}</span><div class="bar" style="flex:1;--c:${m.cor}"><i style="width:${pct(v.a,v.t)}%"></i></div><b class="small" style="width:7em;text-align:right">${v.t?pct(v.a,v.t)+'% de '+v.t:'–'}</b></div>`}).join('')}<p class="tiny mut">Meta: 60% para passar; 75% para boa classificação.</p></div></div>`};
+V.simulado=()=>`<h1>Simulados</h1><p class="mut">Gabarito só no final, como na prova. Critério do edital 2023: 60 pontos e não zerar matéria.</p>
+  <div id="quiz"><div class="grid g2"><div class="card"><h3>Simulado completo</h3><p class="small mut">50 questões (10 por matéria), 4 horas. Treine o ritmo real da prova.</p><button class="btn pri" data-act="sim" data-n="10" data-min="240">Começar (4h)</button></div>
+  <div class="card"><h3>Simulado rápido</h3><p class="small mut">20 questões (4 por matéria), 1 hora. Bom para os domingos.</p><button class="btn pri" data-act="sim" data-n="4" data-min="60">Começar (1h)</button></div></div>
+  <div class="card"><h3>Histórico</h3>${S.sims.length?`<div class="scroll"><table><thead><tr><th>Data</th><th>Tipo</th><th>Acertos</th><th>Nota</th><th>Tempo</th></tr></thead><tbody>${S.sims.map(x=>`<tr><td>${esc(x.d.split('-').reverse().join('/'))}</td><td>${esc(x.nome)}</td><td>${x.ac}/${x.tot}</td><td class="${pct(x.ac,x.tot)>=60?'ok':'no'}">${pct(x.ac,x.tot)}</td><td>${x.min} min</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut small">Nenhum simulado feito ainda.</p>'}
+  <p class="tiny mut">Depois das semanas 10 a 12, faça também a <a href="https://conhecimento.fgv.br/concursos/pmerj24/soldados" target="_blank" rel="noopener">prova real da FGV de 2024</a>, impressa e cronometrada.</p></div></div>`;
+const INT=[1,2,4,7,15,30];
+function dueCards(){const t=hoje();return FC.filter(c=>{const s=S.cards[c.id];if(s)return s.due<=t;return S.aulas[aulaKey(c.m,c.ai)]})}
+let FL={list:[],i:0,on:false};
+V.revisar=(sub)=>{if(sub==='erros')return vErros();const due=dueCards();if(!FL.list.length||FL.list.some(id=>!FC.find(c=>c.id===id)))FL={list:due.map(c=>c.id),i:0,on:false};
+  const c=FC.find(x=>x.id===FL.list[FL.i]);
+  return`<h1>Revisão</h1><div class="seg" role="group" aria-label="Tipo de revisão" style="margin-bottom:16px"><button aria-pressed="true">Flashcards (${due.length})</button><button data-act="go" data-h="revisar-erros" aria-pressed="false">Caderno de erros (${S.erros.length})</button></div>
+  ${c?`<div class="card"><div class="row sp small mut"><span><span class="dot" style="--c:${CM[c.m].cor}"></span> ${esc(CM[c.m].curto)} · ${esc(CM[c.m].aulas[c.ai].t)}</span><span>${FL.i+1} de ${FL.list.length}</span></div>
+  <div class="flash${FL.on?' on':''}" data-act="flip" style="margin:14px 0" role="button" tabindex="0" aria-label="Virar cartão"><div class="in"><div class="face"><small>Pergunta · toque para ver a resposta</small>${esc(c.f)}</div><div class="face back2"><small>Resposta</small>${esc(c.v)}</div></div></div>
+  <div class="row" style="justify-content:center">${FL.on?`<button class="btn red" data-act="card" data-r="0">Errei</button><button class="btn" data-act="card" data-r="1">Difícil</button><button class="btn pri" data-act="card" data-r="2">Acertei</button>`:`<button class="btn pri" data-act="flip">Mostrar resposta</button>`}</div></div>
+  <p class="tiny mut">Revisão espaçada: cada acerto aumenta o intervalo (1, 2, 4, 7, 15 e 30 dias); um erro faz o cartão voltar para amanhã.</p>`
+  :`<div class="card"><h3>${Object.keys(S.aulas).length?'Tudo revisado por hoje!':'Nenhum flashcard liberado ainda'}</h3><p class="mut">${Object.keys(S.aulas).length?'Volte amanhã para a próxima rodada ou libere os cards de uma matéria inteira.':'Os cards de cada aula entram aqui quando você a conclui. Se preferir, libere todos de uma matéria.'}</p>
+  <div class="row">${C.map(m=>`<button class="btn" data-act="cardsMat" data-m="${m.id}"><span class="dot" style="--c:${m.cor}"></span>${esc(m.curto)}</button>`).join('')}</div></div>`}`};
+function vErros(){return`<h1>Revisão</h1><div class="seg" role="group" aria-label="Tipo de revisão" style="margin-bottom:16px"><button data-act="go" data-h="revisar" aria-pressed="false">Flashcards (${dueCards().length})</button><button aria-pressed="true">Caderno de erros (${S.erros.length})</button></div>
+  <div id="quiz">${S.erros.length?`<div class="row" style="margin-bottom:14px"><button class="btn pri" data-act="qErr">Refazer as ${S.erros.length} questões</button></div>${S.erros.map(id=>{const q=QM[id];if(!q)return'';return`<div class="card"><div class="tiny mut"><span class="dot" style="--c:${CM[q.m].cor}"></span> ${esc(CM[q.m].curto)} · <a href="#aula-${q.m}-${q.ai}">${esc(CM[q.m].aulas[q.ai].t)}</a></div><p><b>${esc(q.q)}</b></p><p class="ok" style="font-weight:600">${L[q.a]}) ${esc(q.o[q.a])}</p><p class="small mut">${esc(q.c)}</p><button class="btn ghost" data-act="rmErr" data-q="${id}">Já aprendi, remover</button></div>`}).join('')}`:'<div class="card"><h3>Caderno vazio</h3><p class="mut">Toda questão que você errar aparece aqui e sai quando você acertar de novo.</p></div>'}</div>`}
+const TEMAS=['A importância da polícia comunitária na prevenção da violência','O uso de câmeras corporais na atividade policial','Violência contra a mulher: desafios para proteger as vítimas','Os impactos das notícias falsas na segurança pública','Juventude e violência urbana: caminhos para a prevenção','Saúde mental dos profissionais de segurança pública','Golpes digitais pelo celular: como proteger a população','Ética e confiança da população nas instituições policiais'];
+const CHK=['Atendi ao tema proposto, sem fugir dele','Deixei clara a minha opinião (tese) na introdução','Usei 2 argumentos diferentes, um por parágrafo','Dei exemplo, dado ou fato para cada argumento','Usei conectivos entre parágrafos (além disso, portanto, contudo)','Fiz conclusão retomando a tese, com proposta','Escrevi entre 25 e 30 linhas','Revisei concordância, crase e pontuação','Não usei gírias nem primeira pessoa em excesso','Dei um título, se a proposta pediu'];
+let RT=null;
+V.redacao=()=>{const w=(S.draft.trim().match(/\S+/g)||[]).length,ln=Math.ceil(S.draft.length/62);return`<h1>Redação</h1><p class="mut">No edital de 2023 a redação valeu 20% da nota final, com mínimo de 50 pontos. Critérios: aspecto formal (30), textual (30) e técnico (40).</p>
+  <div class="grid g2"><div class="card"><h3>Estrutura que funciona</h3><ol class="small" style="padding-left:18px"><li><b>Introdução (5 a 6 linhas):</b> apresente o tema e a sua tese.</li><li><b>Desenvolvimento 1 (7 a 8 linhas):</b> primeiro argumento com exemplo.</li><li><b>Desenvolvimento 2 (7 a 8 linhas):</b> segundo argumento com exemplo.</li><li><b>Conclusão (5 a 6 linhas):</b> retome a tese e proponha uma solução.</li></ol></div>
+  <div class="card"><h3>Tema da semana</h3><select id="rTema">${TEMAS.map((t,i)=>`<option value="${i}"${i===S.tema?' selected':''}>${esc(t)}</option>`).join('')}</select>
+  <div class="row" style="margin-top:12px"><button class="btn pri" data-act="rTimer">${RT?'Parar cronômetro':'Iniciar 60 minutos'}</button><span class="timer" id="rClock">${RT?'':'60:00'}</span></div><p class="tiny mut">Na prova, escreva à mão. Aqui você treina a estrutura; depois copie no papel e conte as linhas reais.</p></div></div>
+  <div class="card"><label class="f" for="rTxt">Seu texto</label><textarea id="rTxt" style="min-height:320px" placeholder="Escreva aqui. O rascunho é salvo automaticamente.">${esc(S.draft)}</textarea>
+  <p class="small mut" id="rCount">${w} palavras · cerca de ${ln} linhas manuscritas (meta: 25 a 30)</p></div>
+  <div class="card"><h3>Autoavaliação</h3>${CHK.map((c,i)=>`<div class="check"><input type="checkbox" id="ck${i}"><label for="ck${i}">${esc(c)}</label></div>`).join('')}
+  <div class="row" style="margin-top:12px"><button class="btn pri" data-act="rSave">Salvar redação</button><span class="small mut" id="rMsg"></span></div></div>
+  ${S.reds.length?`<div class="card"><h3>Redações salvas</h3><table class="stack"><thead><tr><th>Data</th><th>Tema</th><th>Linhas</th><th>Checklist</th></tr></thead><tbody>${S.reds.map(r=>`<tr><td>${esc(r.d.split('-').reverse().join('/'))}</td><td>${esc(TEMAS[r.tema])}</td><td>${r.ln}</td><td>${r.ck}/10</td></tr>`).join('')}</tbody></table></div>`:''}`};
+V.plano=()=>{const n=agora();return`<h1>Plano de 12 semanas</h1><div class="card row"><label class="f" style="width:12em">Comecei em<input type="date" id="ini" value="${esc(S.start)}"></label><span class="small mut" style="align-self:end">Hoje: semana ${n.w+1}. Rotina sugerida: 2h30 por dia (1h teoria, 1h questões, 30 min lei seca).</span></div>
+  ${Array.from({length:12},(_,w)=>{const f=[0,1,2,3,4,5,6].filter(d=>S.done[`w${w}d${d}`]).length;return`<details class="wk${w===n.w?' cur':''}"${w===n.w?' open':''}><summary>Semana ${w+1}<span class="mut small">${f}/7${SIMW.includes(w+1)?' · simulado':''}</span></summary>${[0,1,2,3,4,5,6].map(d=>{const t=tarefa(w,d),k=`w${w}d${d}`;return`<div class="check${S.done[k]?' done':''}"><input type="checkbox" id="${k}" data-k="${k}"${S.done[k]?' checked':''}><label for="${k}"><span class="tiny mut" style="display:block;font-weight:700">${DIAS[d]} · ${esc(t.sub)}</span>${esc(t.titulo)}</label>${t.tipo==='aula'?`<a class="btn ghost" href="#aula-${t.m}-${t.i}" aria-label="Abrir aula">${I('right')}</a>`:''}</div>`}).join('')}</details>`}).join('')}`};
+const IDX={m:{abd:36,bar:3,cor:720,barL:'Barra (repetições)'},f:{abd:26,bar:8,cor:840,barL:'Barra (segundos suspensa)'}};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+V.taf=()=>{const x=IDX[S.sexo],ok=(v,c)=>v==null?'<span class="mut">–</span>':`<span class="${c?'ok':'no'}">${esc(v)}</span>`;
+  return`<h1>Teste de Aptidão Física</h1><div class="card"><div class="row sp"><h3 style="margin:0">Índices (edital 2023)</h3><div class="seg" role="group" aria-label="Sexo"><button data-act="sexo" data-s="m" aria-pressed="${S.sexo==='m'}">Homem</button><button data-act="sexo" data-s="f" aria-pressed="${S.sexo==='f'}">Mulher</button></div></div>
+  <div class="grid g3" style="margin-top:14px">${[['Abdominal',`${x.abd} em 60 s`],['Barra fixa',S.sexo==='m'?'3 repetições':'8 s suspensa, cotovelos flexionados'],['Corrida 2.400 m',`até ${mmss(x.cor)}`]].map(([a,b])=>`<div class="card kpi" style="margin:0"><span>${a}</span><b style="font-size:22px">${b}</b></div>`).join('')}</div>
+  <p class="small mut">Reprovar em qualquer exercício elimina. O edital exige atestado médico: faça um check-up antes de intensificar.</p></div>
+  <div class="card"><h3>Registrar treino</h3><form id="tafForm" class="grid g4" style="align-items:end"><label class="f">Data<input type="date" id="tD" value="${hoje()}" required></label><label class="f">Abdominais (60 s)<input type="number" id="tA" min="0" inputmode="numeric"></label><label class="f">${x.barL}<input type="number" id="tB" min="0" inputmode="numeric"></label><label class="f">Corrida (mm:ss)<input type="text" id="tC" placeholder="12:30" inputmode="numeric"></label><button class="btn pri">Salvar treino</button></form>
+  <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Data</th><th>Abdominais</th><th>Barra</th><th>Corrida</th><th></th></tr></thead><tbody>${S.taf.length?S.taf.map((t,i)=>`<tr><td>${esc(t.d.split('-').reverse().join('/'))}</td><td>${ok(t.a,t.a>=x.abd)}</td><td>${ok(t.b,t.b>=x.bar)}</td><td>${t.c==null?'<span class="mut">–</span>':`<span class="${t.c<=x.cor?'ok':'no'}">${mmss(t.c)}</span>`}</td><td><button class="btn ghost" data-act="tafDel" data-i="${i}">Apagar</button></td></tr>`).join(''):'<tr><td colspan="5" class="mut">Nenhum treino ainda. Verde = já passa no índice; vermelho = ainda não.</td></tr>'}</tbody></table></div></div>
+  <div class="card"><h3>Treino gratuito, 3 vezes por semana</h3><ol style="padding-left:18px"><li><b>Semanas 1 a 4:</b> 2 min trotando e 1 min andando, por 25 a 30 min. Abdominais em 3 séries até cansar. Barra: suspensão parada e descidas lentas de 5 s, 4 séries.</li><li><b>Semanas 5 a 8:</b> corrida contínua de 20 a 30 min; uma vez por semana, 6 a 8 tiros de 400 m fortes com 2 min de descanso. Abdominais cronometrados. Barra: 4 a 5 séries de 1 a 2 repetições.</li><li><b>Semanas 9 a 12:</b> simule o TAF completo uma vez por semana e registre aqui. Meta: 30 s de folga na corrida e 5 abdominais acima do índice.</li></ol></div>`};
+const PL='https://www.planalto.gov.br/ccivil_03/';
+V.materiais=()=>`<h1>Materiais e vídeos gratuitos</h1>
+  <div class="card"><h3>Videoaulas gratuitas por matéria</h3><p class="small mut">Abre buscas no YouTube com o assunto certo. Dentro de cada aula do app, o botão "Videoaulas grátis" já busca o tema exato.</p><div class="row">${C.map(m=>`<a class="btn" href="${ytLink(m.nome+' PMERJ FGV','pt')}" target="_blank" rel="noopener"><span class="dot" style="--c:${m.cor}"></span>${esc(m.curto)}</a>`).join('')}</div></div>
+  <div class="card"><h3>Comece por estes</h3><ol style="padding-left:18px">${[['Prova de 2024 da FGV para Soldado PMERJ, com gabarito','https://conhecimento.fgv.br/concursos/pmerj24/soldados'],['Edital nº 001/2023 completo','https://conhecimento.fgv.br/sites/default/files/concursos/edital_cfsd_completo_1_2_retificacoes.pdf'],['Curso grátis PME-RJ Soldado (Nova Concursos)','https://www.novaconcursos.com.br/curso-online/curso-gratis-pme-rj-soldado'],['Curso e questões grátis do Qconcursos para PMERJ','https://folha.qconcursos.com/n/como-estudar-de-graca-para-concurso-pmerj'],['Caderno de questões gratuito (Qconcursos)','https://folha.qconcursos.com/n/caderno-de-questoes-concurso-pmerj'],['Khan Academy: matemática em português','https://pt.khanacademy.org/math']].map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ol></div>
+  <div class="card"><h3>Lei seca atualizada (Planalto)</h3><table class="stack"><thead><tr><th>Matéria</th><th>Leis</th></tr></thead><tbody>${[['Direitos Humanos',[['Constituição Federal',PL+'constituicao/constituicao.htm'],['Lei de Tortura',PL+'leis/l9455.htm'],['Lei 13.060/14',PL+'_ato2011-2014/2014/lei/l13060.htm'],['Decreto 12.341/24',PL+'_ato2023-2026/2024/decreto/d12341.htm']]],['Adm. + Legislação',[['Lei 14.751/23 (Lei Orgânica das PMs)',PL+'_ato2023-2026/2023/lei/l14751.htm'],['Decreto-Lei 667/69 (o que restou)',PL+'decreto-lei/del0667.htm']]],['Penal + Proc. Penal',[['Código Penal',PL+'decreto-lei/del2848compilado.htm'],['CPP',PL+'decreto-lei/del3689.htm'],['Abuso de Autoridade',PL+'_ato2019-2022/2019/lei/l13869.htm'],['Lei de Drogas',PL+'_ato2004-2006/2006/lei/l11343.htm'],['Maria da Penha',PL+'_ato2004-2006/2006/lei/l11340.htm'],['Desarmamento',PL+'leis/2003/l10.826.htm'],['Hediondos',PL+'leis/l8072.htm'],['Lei 14.994/24 (feminicídio)',PL+'_ato2023-2026/2024/lei/l14994.htm'],['Leis de 2026',PL+'_ato2023-2026/2026/lei/_leis2026.htm']]]].map(([m,ls])=>`<tr><td><b>${m}</b></td><td>${ls.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</td></tr>`).join('')}</tbody></table>
+  <p class="small mut">Leis estaduais do RJ (443/81, 279/79, 3.527/01, 9.537/21) e Constituição Estadual: site da Alerj, seção de legislação.</p></div>`;
+V.mais=()=>`<h1>Mais</h1><div class="grid g3" style="margin-bottom:16px">${NAV.filter(n=>!['inicio','curso','questoes','revisar','mais'].includes(n[0])).map(([h,t,i])=>`<a class="card row" href="#${h}" style="margin:0;text-decoration:none;color:inherit">${I(i)}<b>${t}</b></a>`).join('')}</div>
+  <div class="card"><h3>Backup do progresso</h3><p class="small mut">O progresso fica salvo só neste aparelho e navegador. Copie o código para guardar (no WhatsApp, por exemplo) ou levar para outro celular ou PC, e cole aqui para restaurar.</p>
+  <div class="row"><button class="btn pri" data-act="bkCopy">Copiar backup</button><button class="btn" data-act="bkLoad">Restaurar do texto colado</button></div>
+  <textarea id="bkTxt" style="margin-top:12px" aria-label="Código de backup" placeholder="Cole aqui o código de backup"></textarea><p class="small" id="bkMsg" aria-live="polite"></p></div>
+  <div class="card"><h3>Sobre</h3><p class="small mut">Curso livre e gratuito, escrito com base no edital nº 001/2023 (FGV) e na legislação atualizada até 2026. Não é material oficial da PMERJ nem da banca. Confira sempre o edital novo quando for publicado.</p></div>`;
+
+/* ---------- roteador ---------- */
+let cur='',PEND=null;
+function route(){
+  ttsStop();if(Z&&Z.tm)clearInterval(Z.tm);Z=null;if(RT){clearInterval(RT);RT=null}
+  const h=location.hash.slice(1)||'inicio',p=h.split('-');let html,nav=p[0];
+  if(p[0]!=='revisar'||cur.split('-')[0]!=='revisar')FL={list:[],i:0,on:false};
+  if(p[0]==='curso'&&p[1]){html=V.materia(p[1]);nav='curso'}
+  else if(p[0]==='aula'){html=V.aula(p[1],+p[2]);nav='curso'}
+  else if(p[0]==='revisar'){html=V.revisar(p[1])}
+  else if(V[p[0]]&&!['materia','aula'].includes(p[0]))html=V[p[0]]();
+  else{html=V.inicio();nav='inicio'}
+  cur=h;$('#view').innerHTML=html;
+  document.querySelectorAll('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===nav||(nav==='mais'&&a.dataset.nav==='mais')||(['simulado','redacao','plano','taf','materiais'].includes(nav)&&a.parentElement.id==='botNav'&&a.dataset.nav==='mais')?'page':'false'));
+  window.scrollTo(0,0);
+  if(p[0]==='questoes'){if(PEND&&PEND.m)$('#fM').value=PEND.m;fillAulas();if(PEND&&PEND.mix)startQuiz(shuf(Q.map(q=>q.id)).slice(0,PEND.mix),'tr');}
+  PEND=null;
+}
+function fillAulas(){const m=$('#fM')?.value,s=$('#fA');if(!s)return;s.innerHTML='<option value="">Todas</option>'+(m?CM[m].aulas.map((a,i)=>`<option value="${i}">${i+1}. ${esc(a.t)}</option>`).join(''):'');s.disabled=!m;info()}
+function filtroQ(){const m=$('#fM').value,a=$('#fA').value,t=$('#fT').value;return Q.filter(q=>(!m||q.m===m)&&(a===''||q.ai===+a)&&(t==='all'||(t==='new'&&!S.ans[q.id])||(t==='err'&&S.ans[q.id]&&S.ans[q.id].a<S.ans[q.id].t)))}
+function info(){const e=$('#fInfo');if(e)e.textContent=filtroQ().length+' questões disponíveis'}
+window.addEventListener('hashchange',route);
+function goQ(){if(location.hash==='#questoes')route();else location.hash='#questoes'}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+  if(a==='ans')answer(+t.dataset.i);
+  else if(a==='next'){Z.i++;rQuiz();window.scrollTo(0,0)}
+  else if(a==='quizEnd')fimQuiz();
+  else if(a==='quizClose'){if(location.hash==='#'+t.getAttribute('href').slice(1)){e.preventDefault();route()}}
+  else if(a==='qStart'){const ids=shuf(filtroQ().map(q=>q.id)).slice(0,+$('#fN').value);startQuiz(ids,'tr')}
+  else if(a==='qMat'){PEND={m:t.dataset.m};goQ()}
+  else if(a==='qErr')startQuiz(shuf(S.erros),'err',{back:'revisar-erros'});
+  else if(a==='mix40'){PEND={mix:40};goQ()}
+  else if(a==='sim'){const n=+t.dataset.n,ids=[];C.forEach(m=>ids.push(...shuf(Q.filter(q=>q.m===m.id).map(q=>q.id)).slice(0,n)));startQuiz(ids,'sim',{lim:+t.dataset.min*60,nome:n===10?'Completo':'Rápido',back:'simulado'})}
+  else if(a==='aq'){const id=t.dataset.q,q=QM[id],box=t.closest('[data-aq]');if(box.dataset.done)return;box.dataset.done=1;const k=+t.dataset.i,ok=k===q.a;registra(id,ok,'aula');
+    const bs=box.querySelectorAll('.opt');bs[q.a].classList.add('cert');if(!ok)bs[k].classList.add('err');box.querySelector('.aqfb').innerHTML=`<div class="fb"><span class="${ok?'ok':'no'}">${ok?'Certo!':'Errado. Resposta: '+L[q.a]}</span> ${esc(q.c)}</div>`}
+  else if(a==='concluir'){const k=t.dataset.k;if(S.aulas[k])delete S.aulas[k];else{S.aulas[k]=hoje();touch()}save();const sc=window.scrollY;route();window.scrollTo(0,sc)}
+  else if(a==='tts'){TT.rate=+($('#ttsRate')?.value||1);ttsToggle(t.dataset.m,+t.dataset.i)}
+  else if(a==='ttsStop')ttsStop();
+  else if(a==='dayDone'){const k=t.dataset.k;S.done[k]=!S.done[k];if(S.done[k])touch();save();route()}
+  else if(a==='go')location.hash='#'+t.dataset.h;
+  else if(a==='flip'){FL.on=!FL.on;const f=document.querySelector('.flash');if(f){f.classList.toggle('on',FL.on);const sc=window.scrollY;$('#view').innerHTML=V.revisar();window.scrollTo(0,sc)}}
+  else if(a==='card'){const id=FL.list[FL.i],r=+t.dataset.r,c=S.cards[id]||{b:0};
+    if(r===0){c.b=0;c.due=addDays(1);FL.list.push(id)}else{c.b=Math.min(INT.length-1,(c.b||0)+(r===2?1:0));c.due=addDays(r===2?INT[c.b]:1)}
+    S.cards[id]=c;touch();save();FL.i++;FL.on=false;if(FL.i>=FL.list.length)FL={list:[],i:0,on:false};$('#view').innerHTML=V.revisar()}
+  else if(a==='cardsMat'){const m=t.dataset.m,t0=hoje();FC.filter(c=>c.m===m&&!S.cards[c.id]).forEach(c=>S.cards[c.id]={b:0,due:t0});save();FL={list:[],i:0,on:false};$('#view').innerHTML=V.revisar()}
+  else if(a==='rmErr'){S.erros=S.erros.filter(x=>x!==t.dataset.q);save();$('#view').innerHTML=vErros()}
+  else if(a==='sexo'){S.sexo=t.dataset.s;save();$('#view').innerHTML=V.taf()}
+  else if(a==='tafDel'){S.taf.splice(+t.dataset.i,1);save();$('#view').innerHTML=V.taf()}
+  else if(a==='rTimer'){if(RT){clearInterval(RT);RT=null;t.textContent='Iniciar 60 minutos'}else{const t0=Date.now();t.textContent='Parar cronômetro';RT=setInterval(()=>{const r=3600-Math.floor((Date.now()-t0)/1000),c=$('#rClock');if(!c){clearInterval(RT);RT=null;return}c.textContent=r>0?mmss(r):'Tempo esgotado';if(r<=0){clearInterval(RT);RT=null}},1000)}}
+  else if(a==='rSave'){if(!S.draft.trim()){$('#rMsg').textContent='Escreva o texto antes de salvar.';return}const ck=document.querySelectorAll('[id^=ck]:checked').length;S.reds.unshift({d:hoje(),tema:S.tema,ln:Math.ceil(S.draft.length/62),ck,txt:S.draft});S.draft='';touch();save();$('#view').innerHTML=V.redacao();$('#rMsg').textContent='Redação salva.'}
+  else if(a==='bkCopy'){const txt=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('#bkTxt').value=txt;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>$('#bkMsg').textContent='Backup copiado. Guarde em um lugar seguro.',()=>{$('#bkTxt').select();$('#bkMsg').textContent='Selecione o texto acima e copie.'})}
+  else if(a==='bkLoad'){try{const o=JSON.parse(decodeURIComponent(escape(atob($('#bkTxt').value.trim()))));if(!o||typeof o!=='object'||!o.start)throw 0;S=Object.assign(S,o);save();$('#bkMsg').textContent='Progresso restaurado.'}catch(err){$('#bkMsg').textContent='Código inválido. Confira se colou o texto inteiro.'}}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea,select'))return;
+  if(Z&&document.getElementById('quiz')){const k='abcde'.indexOf(e.key.toLowerCase());if(k>=0)answer(k)}
+  if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('flash')){e.preventDefault();e.target.click()}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.k){S.done[t.dataset.k]=t.checked;if(t.checked)touch();save();t.closest('.check').classList.toggle('done',t.checked);const w=t.closest('details'),c=w.querySelectorAll('input:checked').length,sp=w.querySelector('summary span');sp.textContent=c+'/7'+(sp.textContent.includes('simulado')?' · simulado':'')}
+  else if(t.id==='ini'&&t.value){S.start=t.value;save();route()}
+  else if(t.id==='fM'){fillAulas()}else if(t.id==='fA'||t.id==='fT')info();
+  else if(t.id==='rTema'){S.tema=+t.value;save()}
+  else if(t.id==='ttsRate'){TT.rate=+t.value}
+});
+document.addEventListener('input',e=>{if(e.target.id==='rTxt'){S.draft=e.target.value;save();const w=(S.draft.trim().match(/\S+/g)||[]).length,c=$('#rCount');if(c)c.textContent=`${w} palavras · cerca de ${Math.ceil(S.draft.length/62)} linhas manuscritas (meta: 25 a 30)`}});
+document.addEventListener('submit',e=>{if(e.target.id!=='tafForm')return;e.preventDefault();
+  const c=$('#tC').value.trim(),m=c.match(/^(\d{1,2}):(\d{2})$/),num=v=>v===''?null:Math.max(0,parseInt(v,10));
+  S.taf.unshift({d:$('#tD').value||hoje(),a:num($('#tA').value),b:num($('#tB').value),c:m?(+m[1])*60+(+m[2]):null});S.taf.sort((x,y)=>y.d.localeCompare(x.d));touch();save();$('#view').innerHTML=V.taf()});
+if(window.speechSynthesis)try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+route();
+try{if('serviceWorker' in navigator&&window.self===window.top&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+
+</script>
+<script>setTimeout(function(){var v=document.getElementById('view');if(v&&/Carregando/.test(v.textContent))v.innerHTML='<div class="card"><h2>Faltam arquivos do curso</h2><p>Você abriu o <b>index.html</b> direto de dentro do zip. Clique com o botão direito no <b>rumo-pmerj.zip</b>, escolha <b>Extrair tudo</b> e abra o index.html da pasta extraída. Ou abra o arquivo <b>Rumo-PMERJ.html</b>, que funciona sozinho.</p></div>'},1500)</script>
+</body>
+</html>
